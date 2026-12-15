@@ -221,7 +221,7 @@ window.PORTFOLIO_DATA = {
     metrics: {
       javaFiles: '31',
       loc: '4,199',
-      mixins: '0 (Pure API)',
+      mixins: '0',
       resources: '18',
       jar: 'guardian-1.0.0.jar (~212 KB)'
     },

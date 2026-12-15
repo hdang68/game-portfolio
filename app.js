@@ -42,22 +42,25 @@ function renderMods(filter = 'all') {
     .map((mod) => {
       const heroShot = mod.screenshots[0];
       const mediaHtml = heroShot
-        ? `<img class="shot" src="${heroShot.src}" alt="${mod.name}" data-lightbox-src="${heroShot.src}" data-lightbox-cap="${heroShot.caption}" />`
+        ? `<img class="shot" src="${heroShot.src}" alt="${mod.name}" data-lightbox-src="${heroShot.src}" data-lightbox-cap="${heroShot.caption}" />
+           <div class="mod-icon-badge" title="${mod.name}">
+             <img src="${mod.icon}" alt="Icon ${mod.name}" />
+           </div>`
         : `<div class="mod-media-fallback">
-            <div class="fallback-tag">CLIENT RENDER MIXINS &amp; EVENT DIRECTOR</div>
+            <div class="fallback-top">
+              <img class="fallback-icon" src="${mod.icon}" alt="Icon ${mod.name}" />
+              <div class="fallback-tag">CLIENT RENDER MIXINS &amp; EVENT DIRECTOR</div>
+            </div>
             <div class="fallback-list">
               ${(mod.fallbackMixins || []).map((x) => `<span>${x}</span>`).join('')}
             </div>
-            <div style="font-size: 0.74rem; color: var(--text-muted);">Chưa có screenshot gameplay — hiển thị module cốt lõi từ mã nguồn</div>
+            <div style="font-size: 0.72rem; color: var(--text-muted);">Hiển thị module cốt lõi từ mã nguồn</div>
           </div>`;
 
       return `
         <article class="mod-card">
           <div class="mod-media">
             ${mediaHtml}
-            <div class="mod-icon-badge" title="${mod.name}">
-              <img src="${mod.icon}" alt="Icon ${mod.name}" />
-            </div>
           </div>
           <div class="mod-body">
             <div class="mod-header-row">
@@ -77,7 +80,7 @@ function renderMods(filter = 'all') {
             </div>
 
             <div class="mod-footer">
-              <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim);">${mod.metrics.jar}</span>
+              <span class="mod-footer-jar" title="${mod.metrics.jar}">${mod.metrics.jar}</span>
               <button type="button" class="btn btn-secondary btn-sm" data-mod-id="${mod.id}">Case Study</button>
             </div>
           </div>
