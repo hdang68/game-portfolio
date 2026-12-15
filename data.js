@@ -11,33 +11,6 @@ window.PORTFOLIO_DATA = {
     ]
   },
 
-  DESIGN_PILLARS: [
-    {
-      domain: 'Board Game • Authoritative State',
-      title: 'Ẩn thông tin đối thủ & chống kẹt pha trên mạng',
-      problem: 'Board game nhiều người dễ hỏng ván nếu JSON làm lộ bài ẩn hoặc người thoát ngang khóa chết pha bỏ bài số 7.',
-      logic:
-        'Tách toàn bộ luật vào engine thuần và lọc từng gói qua getPlayerView(). Dùng DFS backtracking tính Longest Road có cắt đỉnh đối thủ; mất kết nối lúc ra 7 tự chạy autoDiscardForPlayer() để giữ nhịp bàn.',
-      project: 'Áp dụng trong Catan Online'
-    },
-    {
-      domain: 'Economy & AI • Anti-Exploit',
-      title: 'Khóa trần uy tín & đánh đổi pha thuốc',
-      problem: 'Cộng điểm tuyến tính dễ bị spam trade kịch trần, còn va chạm nhẹ lại làm cả làng hóa thù.',
-      logic:
-        'Dải -100..+100 khóa trần trade/diệt quái tại +50 (muốn lên Best Friend > 60 phải thắng Raid/chữa Zombie) và kẹp đáy lỗi vặt ở -49. PotionMixer thưởng cộng hưởng thuốc duy trì nhưng giảm 1 bậc thuốc tức thời.',
-      project: 'Áp dụng trong VillagerVjp'
-    },
-    {
-      domain: 'Survival • Coupled Systems',
-      title: 'Liên kết nhân–quả Mùa, Nhiệt, Nước & Dinh dưỡng',
-      problem: 'Các thanh nhu cầu tách rời dễ biến lối chơi thành thao tác bấm cho đầy thanh số.',
-      logic:
-        'Sóng hình thang 4 mùa + trung bình biome 3×3 chunk đẩy >30°C tụt nước nhanh, >40°C chạy/nhảy gây choáng; giáp trừ 1.5% tốc/điểm; cạn Carbs (<20) mới đốt vào Protein.',
-      project: 'Áp dụng trong SurvivalExtend'
-    }
-  ],
-
   CATAN: {
     repoUrl: 'https://github.com/hdang68/CantanByHdang',
     screenshots: [
@@ -109,7 +82,7 @@ window.PORTFOLIO_DATA = {
       }
     ],
     caseStudy: {
-      title: 'Catan Online — Thiết kế Engine Luật & Multiplayer',
+      title: 'Catan Online — Thiết kế Luật & Kiến trúc Multiplayer',
       subtitle: 'Node.js • Express • Socket.IO 4.8 • SVG • 67 / 67 Automated Tests (node:test)',
       repoUrl: 'https://github.com/hdang68/CantanByHdang',
       whatIDid: [

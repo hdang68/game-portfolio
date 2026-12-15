@@ -1,8 +1,7 @@
 (() => {
-  const { PROFILE, DESIGN_PILLARS, CATAN, FEATURED_MODS, OTHER_MODS } = window.PORTFOLIO_DATA;
+  const { PROFILE, CATAN, FEATURED_MODS, OTHER_MODS } = window.PORTFOLIO_DATA;
 
   const statsGrid = document.getElementById('statsGrid');
-  const pillarsGrid = document.getElementById('pillarsGrid');
   const catanModeDetail = document.getElementById('catanModeDetail');
   const catanArchGrid = document.getElementById('catanArchGrid');
   const catanMainImg = document.getElementById('catanMainImg');
@@ -32,20 +31,6 @@
         </div>`
       )
       .join('');
-  }
-
-  function renderDesignPillars() {
-    if (!pillarsGrid || !Array.isArray(DESIGN_PILLARS)) return;
-    pillarsGrid.innerHTML = DESIGN_PILLARS.map(
-      (p) => `
-      <article class="pillar-card">
-        <div class="pillar-tag">${p.domain}</div>
-        <h3>${p.title}</h3>
-        <p class="pillar-block"><strong>Bài toán:</strong> ${p.problem}</p>
-        <p class="pillar-block"><strong>Cơ chế &amp; Logic:</strong> ${p.logic}</p>
-        <div class="pillar-foot">${p.project}</div>
-      </article>`
-    ).join('');
   }
 
   function renderCatanMode(key) {
@@ -146,7 +131,7 @@
 
           <div class="action-row" style="justify-content: space-between; margin-top: auto;">
             <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-dim);">${mod.metrics.loc} LOC • ${mod.metrics.java} Java • ${mod.metrics.mixins} Mixin</span>
-            <button type="button" class="btn btn-secondary btn-sm" data-open-id="${mod.id}">Phân tích Logic</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-id="${mod.id}">Chi tiết thiết kế</button>
           </div>
         </article>
       `;
@@ -207,11 +192,11 @@
       ${galleryHtml}
       <div class="modal-columns">
         <div class="modal-box">
-          <h4>Bài toán thiết kế &amp; Logic xử lý</h4>
+          <h4>Thiết kế &amp; Cơ chế</h4>
           <ul>${item.whatIDid.map((x) => `<li>${x}</li>`).join('')}</ul>
         </div>
         <div class="modal-box">
-          <h4>Kiểm chứng &amp; Triển khai</h4>
+          <h4>Kiểm chứng</h4>
           <ul>${item.notes.map((n) => `<li>${n}</li>`).join('')}</ul>
         </div>
       </div>
@@ -319,7 +304,6 @@
   });
 
   renderStats();
-  renderDesignPillars();
   renderCatanMode('classic');
   renderCatanArchitecture();
   renderCatanPreview('board');
