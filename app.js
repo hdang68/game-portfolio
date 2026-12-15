@@ -4,6 +4,7 @@
   const statsGrid = document.getElementById('statsGrid');
   const pillarsGrid = document.getElementById('pillarsGrid');
   const catanModeDetail = document.getElementById('catanModeDetail');
+  const catanArchGrid = document.getElementById('catanArchGrid');
   const catanMainImg = document.getElementById('catanMainImg');
   const catanMainCap = document.getElementById('catanMainCap');
   const catanThumbs = document.getElementById('catanThumbs');
@@ -53,6 +54,19 @@
       <h4>${mode.title}</h4>
       <ul>${mode.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>
     `;
+  }
+
+  function renderCatanArchitecture() {
+    if (!catanArchGrid || !Array.isArray(CATAN.architecture)) return;
+    catanArchGrid.innerHTML = CATAN.architecture
+      .map(
+        (item) => `
+        <div class="catan-arch-item">
+          <strong>${item.title}</strong>
+          <p>${item.detail}</p>
+        </div>`
+      )
+      .join('');
   }
 
   function renderCatanPreview(shotId = 'board') {
@@ -307,6 +321,7 @@
   renderStats();
   renderDesignPillars();
   renderCatanMode('classic');
+  renderCatanArchitecture();
   renderCatanPreview('board');
   renderFeaturedMods();
   renderOtherMods();

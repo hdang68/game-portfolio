@@ -6,38 +6,35 @@ window.PORTFOLIO_DATA = {
     stats: [
       { value: '7', label: 'Dự án hoàn chỉnh', sub: '1 Web Game + 6 Minecraft 1.21.1 Mods' },
       { value: '3', label: 'Bộ luật Board Game', sub: 'Catan Classic, Seafarers & Cờ Tỷ Phú' },
-      { value: '67 / 67', label: 'Rule Tests Pass', sub: 'Kiểm chứng luật & Socket (node:test)' },
-      { value: '50,460', label: 'Dòng code Logic', sub: 'JS (Catan) & Java (6 Fabric Mods)' }
+      { value: '67 / 67', label: 'Rule Tests Pass', sub: '8 bộ test luật & Socket (node:test)' },
+      { value: '50,460', label: 'Dòng code Logic', sub: '15,729 JS + 34,731 Java (6 Mods)' }
     ]
   },
 
   DESIGN_PILLARS: [
     {
-      domain: 'Economy & Affinity • Anti-Exploit',
-      title: 'Thang uy tín bất đối xứng & cân bằng pha thuốc',
-      problem:
-        'Hệ thống thiện cảm cộng dồn tuyến tính rất dễ bị spam giao dịch để đạt cấp tối đa, hoặc lỡ tay va chạm dân làng sẽ bị cả làng chuyển sang thù địch.',
+      domain: 'Board Game • Authoritative State',
+      title: 'Ẩn thông tin đối thủ & chống kẹt pha trên mạng',
+      problem: 'Board game nhiều người dễ hỏng ván nếu JSON làm lộ bài ẩn hoặc người thoát ngang khóa chết pha bỏ bài số 7.',
       logic:
-        'Thiết kế dải điểm -100..+100 (AffinityManager): khóa trần cày trade/diệt quái tại +50 (muốn lên Best Friend > 60 phải thắng Raid hoặc chữa Zombie), đồng thời chặn đáy lỗi vặt ở -49 dưới ngưỡng Hostile (<= -50). Pha thuốc trong PotionMixer thưởng cộng hưởng thời lượng nhưng giảm 1 bậc đối với hiệu ứng tức thời để tránh mất cân bằng.',
+        'Tách toàn bộ luật vào engine thuần và lọc từng gói qua getPlayerView(). Dùng DFS backtracking tính Longest Road có cắt đỉnh đối thủ; mất kết nối lúc ra 7 tự chạy autoDiscardForPlayer() để giữ nhịp bàn.',
+      project: 'Áp dụng trong Catan Online'
+    },
+    {
+      domain: 'Economy & AI • Anti-Exploit',
+      title: 'Khóa trần uy tín & đánh đổi pha thuốc',
+      problem: 'Cộng điểm tuyến tính dễ bị spam trade kịch trần, còn va chạm nhẹ lại làm cả làng hóa thù.',
+      logic:
+        'Dải -100..+100 khóa trần trade/diệt quái tại +50 (muốn lên Best Friend > 60 phải thắng Raid/chữa Zombie) và kẹp đáy lỗi vặt ở -49. PotionMixer thưởng cộng hưởng thuốc duy trì nhưng giảm 1 bậc thuốc tức thời.',
       project: 'Áp dụng trong VillagerVjp'
     },
     {
-      domain: 'Survival Loop • Coupled Variables',
-      title: 'Ràng buộc chéo giữa Mùa, Nhiệt độ, Nước & Dinh dưỡng',
-      problem:
-        'Các thanh nhu cầu sinh tồn hoạt động độc lập thường trở thành thao tác bấm cho đầy thanh số, không tạo ra áp lực ra quyết định cho người chơi.',
+      domain: 'Survival • Coupled Systems',
+      title: 'Liên kết nhân–quả Mùa, Nhiệt, Nước & Dinh dưỡng',
+      problem: 'Các thanh nhu cầu tách rời dễ biến lối chơi thành thao tác bấm cho đầy thanh số.',
       logic:
-        'Nối chuỗi phản hồi liên hoàn: thời tiết 4 mùa (28 ngày/mùa, chuyển giao bằng smoothstep) kết hợp trung bình 3×3 chunk biome đẩy thân nhiệt > 30°C làm tăng tốc độ khát, > 40°C chạy/nhảy gây choáng; giáp nặng tăng thủ nhưng trừ 1.5% tốc độ/điểm giáp; hụt Carbs (< 20) khiến cơ thể tự ăn mòn vào Protein.',
+        'Sóng hình thang 4 mùa + trung bình biome 3×3 chunk đẩy >30°C tụt nước nhanh, >40°C chạy/nhảy gây choáng; giáp trừ 1.5% tốc/điểm; cạn Carbs (<20) mới đốt vào Protein.',
       project: 'Áp dụng trong SurvivalExtend'
-    },
-    {
-      domain: 'Multiplayer State • Edge-Case Rules',
-      title: 'Bảo mật thông tin ẩn & xử lý kẹt pha trên mạng',
-      problem:
-        'Board game multiplayer dễ vỡ trận bởi 3 điểm gãy: rò rỉ lá bài đối thủ qua JSON, người rớt mạng làm treo pha Robber, và tính sai Longest Road ở giao lộ phức tạp.',
-      logic:
-        'Tách toàn bộ luật vào engine thuần trên server và lọc riêng từng gói dữ liệu bằng getPlayerView(). Dùng DFS backtracking tính Longest Road có chặn tại công trình đối thủ và khóa nối Đường ↔ Tàu nếu chưa có nhà tại cảng giao; khi mất kết nối ở pha ra 7, hệ thống tự chạy autoDiscardForPlayer() để bàn chơi tiếp tục.',
-      project: 'Áp dụng trong Catan Online'
     }
   ],
 
@@ -65,43 +62,66 @@ window.PORTFOLIO_DATA = {
     ],
     modes: {
       classic: {
-        title: 'Catan Classic (4 người & 5–6 người) — Toàn vẹn luật gốc',
+        title: 'Catan Classic (4 người & 5–6 người) — Chống snowball & Toàn vẹn luật',
         bullets: [
-          'Ngăn snowball từ bản đồ: sinh map ngẫu nhiên tự chặn hai số đỏ 6 và 8 đứng cạnh nhau; hỗ trợ bản đồ 30 hex khi bật chế độ 5–6 người.',
-          'Tính đúng Longest Road bằng DFS không lặp cạnh: tự cắt tuyến tại đỉnh có công trình đối thủ và cập nhật lại người giữ danh hiệu (tối thiểu 5 cạnh).',
-          'Giữ cân bằng kinh tế & chống treo ván: ngân hàng cạn tài nguyên nào thì tạm khóa chia loại đó; rớt mạng lúc ra số 7 tự bỏ một nửa số thẻ.'
+          'Khởi tạo 2 vòng ngược chiều: đặt xong nhà thứ 2 ở vòng ngược mới nhận tài nguyên liền kề (trừ Sa mạc); sinh map ngẫu nhiên tự chặn hai số đỏ 6 và 8 đứng cạnh nhau.',
+          'Thuật toán Longest Road bằng DFS (calculateLongestRoad): duyệt đồ thị đường không lặp cạnh, cắt tuyến tại đỉnh có nhà đối thủ và tính lại khi người giữ bị chia cắt (tối thiểu 5 cạnh).',
+          'Kiểm soát tài nguyên & Thẻ phát triển: ngân hàng cạn loại nào thì không chia loại đó trong lượt; mỗi lượt tối đa 1 thẻ và cấm đánh thẻ vừa mua ở cùng lượt (trừ Victory Point cộng ẩn).',
+          'Mở rộng 5–6 người: tự nâng lên bàn 30 hex (2 Sa mạc, 28 số) và bộ bài 34 Development Card (20 Knight, 5 VP, 3 Road Building, 3 Year of Plenty, 3 Monopoly).',
+          'Pha số 7 an toàn: người > 7 thẻ bỏ đúng Math.floor(tổng / 2); nếu có người rớt mạng, autoDiscardForPlayer() bỏ ngẫu nhiên để bàn chuyển pha trơn tru.'
         ]
       },
       seafarers: {
-        title: 'Catan: Seafarers (4 kịch bản) — Giao thông Đường & Biển',
+        title: 'Catan: Seafarers (4 kịch bản) — Giao thông Biển & Sương mù',
         bullets: [
-          'Triển khai 4 kịch bản riêng (Heading for New Shores, The Four Islands, The Fog Islands, Through the Desert) với mốc thắng 12/13/14 điểm.',
-          'Ràng buộc chuyển tiếp tuyến đi: DFS và rule builder bắt buộc có Nhà hoặc Thành phố của chính người chơi ngay tại giao điểm bờ biển mới được nối Đường với Tàu.',
-          'Thêm động lực mở rộng: ô Sông Vàng cho chọn tài nguyên tùy ý và các ô Sương mù tự lật địa hình ngẫu nhiên khi tàu tiến vào.'
+          'Đủ 4 kịch bản mốc thắng 12/13/14 điểm: Heading for New Shores (48 tọa độ axial), The Four Islands (13 VP), The Fog Islands và Through the Desert.',
+          'Ràng buộc tuyến Đường ↔ Tàu: không cho nối thẳng cạnh Đường với Tàu nếu thiếu Nhà hoặc Thành phố của chính người chơi ngay tại đỉnh chuyển tiếp bờ biển.',
+          'Di chuyển Tàu (validateShipMovement): mỗi lượt chỉ dời 1 tàu nằm ở đầu mút mở (isOpenShip), không bị Cướp Biển chặn, và kiểm tra lại tính liên thông sau khi nhấc tàu lên.',
+          'Động lực vươn khơi: ô Sông Vàng (Gold Field) cho tự chọn tài nguyên từ ngân hàng; ô Sương mù tự mở ngẫu nhiên địa hình khi người chơi đặt tàu chạm tới.'
         ]
       },
       monopoly: {
-        title: 'Cờ Tỷ Phú (40 ô) — Triệt tiêu bế tắc cuối ván',
+        title: 'Cờ Tỷ Phú (40 ô) — Triệt tiêu bế tắc & Giữ nhịp cạnh tranh',
         bullets: [
-          'Chống giữ đất kéo dài: từ chối mua ô trống lập tức kích hoạt pha Đấu giá (AUCTION) cho toàn bộ bàn chơi trả giá.',
-          'Ngăn tích điểm cục bộ: áp dụng luật xây đều & bán đều (chênh lệch cấp nhà giữa các lô cùng nhóm màu không vượt quá 1) và cấm thế chấp khi nhóm màu còn nhà/khách sạn.',
-          'Đủ luật phạt tốc độ và dòng tiền: ra đôi 3 lần liên tiếp vào tù, ở tù đủ 3 lượt buộc nộp $50, quy trình gán nợ/bán nhà trước khi tuyên bố phá sản.'
+          'Pha Đấu giá bắt buộc (AUCTION): người đáp xuống ô trống mà từ chối mua sẽ mở đấu giá toàn bàn từ $10, cập nhật người bỏ cuộc cho tới khi còn người trả cao nhất.',
+          'Luật xây & bán đều chuẩn quốc tế: bắt buộc sở hữu trọn bộ màu, không có ô thế chấp trong bộ, và cấp nhà/khách sạn giữa các ô cùng nhóm màu lệch nhau tối đa 1.',
+          'Quản trị dòng tiền & Thế chấp: chỉ cho thế chấp ô đất khi cả nhóm màu đã bán sạch nhà/khách sạn; ép thanh lý tài sản ở pha Nợ trước khi declareBankruptcy().',
+          'Kiểm soát nhịp vào/ra Tù: tung đôi 3 lần liên tiếp vào thẳng Tù vì chạy quá tốc độ; ở Tù sang lượt thứ 3 không ra đôi buộc nộp $50 tiền phạt.'
         ]
       }
     },
+    architecture: [
+      {
+        title: 'Zero-Leak PlayerView',
+        detail: 'Hàm getPlayerView(viewerId) tách riêng JSON cho từng socket: chỉ thấy lá bài và Dev Card của mình, ẩn chi tiết tay đối thủ cho tới GAME_OVER.'
+      },
+      {
+        title: 'Graph Traversal & Rules',
+        detail: 'validateSettlementPlacement() giữ khoảng cách >= 2 cạnh; DFS backtracking xử lý nhánh, khép vòng và điểm chuyển Đường ↔ Tàu trên đảo.'
+      },
+      {
+        title: 'Atomic Trade & Ports',
+        detail: 'executePlayerTrade() xác minh lại số dư 2 bên ngay lúc khớp lệnh tránh race condition; getPlayerTradeRatios() tự giảm tỷ lệ cảng 4:1 → 3:1 → 2:1.'
+      },
+      {
+        title: 'Socket Room Resilience',
+        detail: 'Phòng mã 5 ký tự cấp sessionToken (16 bytes hex) để F5 nối lại đúng ghế, tự chuyển quyền host và khóa trùng màu khi nhiều người chọn.'
+      }
+    ],
     caseStudy: {
       title: 'Catan Online — Thiết kế Engine Luật & Multiplayer',
-      subtitle: 'Server-Authoritative Rules • Node.js • Socket.IO 4.8 • 67/67 Rule Tests',
+      subtitle: 'Node.js • Express • Socket.IO 4.8 • SVG • 67 / 67 Automated Tests (node:test)',
       repoUrl: 'https://github.com/hdang68/CantanByHdang',
       whatIDid: [
-        'Kiến trúc tách luật: toàn bộ quy tắc Catan, Seafarers và Monopoly nằm thuần trong src/game/* và src/monopoly/*, không dính DOM hay Socket nên viết được 8 bộ test kiểm chứng độc lập trên Node.',
-        'Ẩn thông tin đối thủ (Information Hiding): hàm getPlayerView() lọc bỏ danh sách Development Card chưa mở và chi tiết tài nguyên cầm tay của người khác trước khi phát qua Socket.IO.',
-        'Xử lý sự cố mạng: dùng sessionToken để F5 nối lại đúng ghế, tự chuyển quyền host nếu chủ phòng rời đi và tự chạy autoDiscardForPlayer() khi có người ngắt kết nối giữa pha bỏ bài số 7.',
-        'Đọc bảng rõ ràng: giao diện bàn cờ SVG kết hợp @panzoom/panzoom và 28+ hiệu ứng âm thanh phản hồi tức thì cho lượt xúc xắc, chia bài và giao dịch.'
+        'Tách engine thuần UI-free: toàn bộ luật Catan Classic, 4 kịch bản Seafarers và Cờ Tỷ Phú nằm riêng trong src/game/* và src/monopoly/* để test thẳng không cần trình duyệt.',
+        'Lọc dữ liệu theo quyền nhìn (Information Hiding): getPlayerView() chỉ gửi số lượng thẻ trên tay và Dev Card chưa lật của đối thủ, chặn hoàn toàn soi payload qua DevTools.',
+        'Khử sai số đồ thị & race condition: DFS backtracking cắt chuẩn ở công trình đối thủ/cảng chuyển tiếp; giao dịch người–người kiểm tra lại số dư nguyên tử ngay thời điểm Accept.',
+        'Xử lý các điểm gãy thực tế của web game: sessionToken giữ trạng thái khi F5, thăng cấp host khi chủ phòng thoát, và autoDiscardForPlayer() giữ ván không treo ở pha số 7.',
+        'Giao diện SVG đa kịch bản: dùng tọa độ Axial kết hợp @panzoom/panzoom cho phép kéo/zoom mượt bàn 30–48 hex kèm 28+ âm thanh phản hồi sự kiện.'
       ],
       notes: [
-        '67 / 67 unit & integration tests (board topology, rule Catan Classic, 4 kịch bản Seafarers, Monopoly, reconnect Socket.IO) đạt 100%.',
-        '15,729 dòng JS ở tầng ứng dụng/engine và 1,864 dòng test tự động (node:test).',
+        '67 / 67 test trong 8 suite (board, engine, robber, seafarers, trade, monopoly, multiplayer, server) pass 100% sau 6.4s.',
+        '15,729 dòng JS ở src/ + public/ và 1,864 dòng test tự động (node:test).',
         'Đóng gói script khởi chạy một chạm trên Windows qua Chay_Catan_Online.bat.'
       ],
       command: 'npm install && npm test && npm start'
@@ -112,21 +132,21 @@ window.PORTFOLIO_DATA = {
     {
       id: 'survivalextend',
       name: 'SurvivalExtend',
-      subtitle: 'Vòng lặp sinh tồn đa biến: 4 mùa, thân nhiệt, nguồn nước & 6 nhóm dinh dưỡng',
+      subtitle: 'Sinh tồn theo 4 mùa, thân nhiệt, nguồn nước và 6 nhóm dinh dưỡng',
       repoUrl: 'https://github.com/hdang68/SurvivalExtend',
       icon: './assets/icons/survivalextend.png',
       metrics: { loc: '4,723', java: '53', mixins: '22', jar: 'survivalextend-1.0.0.jar' },
       designPillars: [
         { value: '4 Mùa', label: '28 ngày • Smoothstep' },
-        { value: '5 Cấp', label: 'Chất lượng nguồn nước' },
-        { value: '6 Nhóm', label: 'Chuyển hóa dinh dưỡng' }
+        { value: '5 Cấp', label: 'Chất lượng nước' },
+        { value: '6 Nhóm', label: 'Dinh dưỡng chéo' }
       ],
-      tags: ['Feedback Loops', '3×3 Biome Temp', 'Đánh đổi giáp nặng', 'Mất ngủ 4 tầng'],
+      tags: ['Smoothstep Seasons', '3×3 Biome Temp', 'Đánh đổi giáp', 'Mất ngủ 4 tầng'],
       bullets: [
-        'Khí hậu chuyển tiếp có quán tính: dùng hàm sóng hình thang mượt hóa 6 ngày đầu và 7 ngày cuối mỗi mùa (chu kỳ 28 ngày/mùa), đồng thời lấy trung bình 3×3 chunk biome để tránh nhiệt độ nhảy giật ở ranh giới.',
-        'Ràng buộc chéo Thân nhiệt ↔ Độ khát ↔ Hành vi: trời nắng trên 30°C rút ngắn chu kỳ tụt nước tuyến tính; vượt 40°C mà chạy hoặc nhảy sẽ gây choáng (Nausea), ép người chơi điều tiết nhịp di chuyển.',
-        'Thứ tự đốt năng lượng 6 chất: vận động tiêu hao Fat trước, chuyển sang Carbs và chỉ cắn vào Protein khi Carbs < 20 — bắt buộc phối hợp thịt, tinh bột, rau quả thay vì spam một món.',
-        'Đánh đổi trang bị & nghỉ ngơi: giáp càng nặng càng giảm tốc chạy (-1.5% mỗi điểm giáp); nhịn ngủ 2–8 ngày tăng dần từ ảo thanh (2 ngày), chậm (4 ngày), yếu tay (6 ngày) đến chóng mặt (8 ngày).'
+        '4 mùa (28 ngày/mùa): chuyển nhiệt mượt bằng smoothstep và quét trung bình biome 3×3 chunk.',
+        'Nhiệt độ >30°C làm tụt nước nhanh hơn; >40°C khi chạy hoặc nhảy sẽ gây choáng (Nausea).',
+        'Đốt chất theo thứ tự Fat → Carbs → Protein (<20 Carbs); phân cấp 5 loại nước sạch/bẩn.',
+        'Giáp nặng trừ 1.5% tốc/điểm; thiếu ngủ 2–8 ngày phạt từ ảo thanh đến suy yếu.'
       ],
       screenshots: [
         { src: './assets/screenshots/survival-seasons-autumn.png', caption: 'Mùa thu đổi màu lá cây, Water Skin cầm tay cùng HUD nhiệt độ và độ khát' },
@@ -135,35 +155,34 @@ window.PORTFOLIO_DATA = {
         { src: './assets/screenshots/survival-table-food.png', caption: 'Món ăn đặt 3D trên đĩa (Plate) cùng Climate Controller bên lửa trại' }
       ],
       whatIDid: [
-        'Chuẩn hóa chất lượng nước dùng chung giữa uống tay và túi nước WaterSkin qua WaterQualityHelper (tươi / đầm lầy / nước biển / tinh khiết / sữa), gắn trực tiếp với hành động đun sôi trên lửa trại.',
-        'Cho phép người chơi phá vỡ quy luật mùa cục bộ bằng ClimateControllerBlock và trân trọng tài nguyên nông nghiệp với trạng thái WitheredCropBlock khi trồng trái mùa/trái biome.',
-        'Lưu dinh dưỡng món ăn ngoài mod (Birdy) bằng chuỗi ID tĩnh trong FoodNutritionManager nên mod chạy độc lập hay ghép modpack đều không dính lỗi tham chiếu chéo.',
-        'Đồng bộ server–client toàn bộ chỉ số Temperature, Thirst và Nutrition qua Cardinal Components API.'
+        'Chuẩn hóa logic nguồn nước ở WaterQualityHelper dùng chung cho uống tay và túi nước WaterSkin.',
+        'Cân bằng vi khí hậu bằng ClimateControllerBlock và cây héo trái mùa WitheredCropBlock.',
+        'Lưu dữ liệu đồ ăn ngoài mod bằng chuỗi ID tĩnh trong FoodNutritionManager tránh lỗi phụ thuộc cứng.'
       ],
       notes: [
-        '53 file Java (4,723 dòng), 22 file Mixin và 112 file tài nguyên.',
-        'Đã build sạch ./gradlew build và tích hợp chạy thực tế cùng mod Birdy trong modpack.'
+        '53 file Java (4,723 dòng), 22 Mixin, 112 resource.',
+        'Đã build sạch ./gradlew build và chạy trong modpack.'
       ],
       command: './gradlew build'
     },
     {
       id: 'villagermod',
       name: 'VillagerVjp',
-      subtitle: 'Kinh tế làng, thang uy tín bất đối xứng, đối thoại JSON & trộn thuốc cộng hưởng',
+      subtitle: 'Uy tín bất đối xứng, đối thoại 3 tầng JSON, Knight & trộn thuốc',
       repoUrl: 'https://github.com/hdang68/VillagerVjp',
       icon: './assets/icons/villagermod.png',
       metrics: { loc: '6,713', java: '50', mixins: '22', jar: 'villagervjp-1.0.0.jar' },
       designPillars: [
-        { value: '-100..+100', label: 'Uy tín chặn cày +50' },
-        { value: '5 Cấp', label: 'Nghề Knight & Lance' },
-        { value: 'Cộng hưởng', label: 'Cân bằng PotionMixer' }
+        { value: '-100..+100', label: 'Trần cày +50' },
+        { value: '5 Cấp', label: 'Knight & Lance' },
+        { value: 'Cộng hưởng', label: 'PotionMixer' }
       ],
-      tags: ['Anti-Exploit Cap', 'Thoại 3 tầng JSON', 'Guard AI', 'Potion Trade-off'],
+      tags: ['Anti-Exploit', 'Thoại JSON', 'Guard AI', 'Potion Trade-off'],
       bullets: [
-        'Khóa trần cày thiện cảm (+50): lặp lại giao dịch hay diệt quái vặt chỉ tăng tối đa đến +50; muốn lên Best Friend (> 60) bắt buộc phải cứu dân làng khỏi Raid hoặc chữa dân làng Zombie.',
-        'Bảo vệ lỗi vặt khỏi phản tác dụng: lỡ phá lúa hoặc xô đẩy dân làng (MINOR_OFFENSE) bị chặn sàn ở mức -49 để tránh tình trạng cả làng bật Hostile oan uổng.',
-        'Phản hồi xã hội không ngắt nhịp gameplay: tra lời thoại 3 tầng (Tình huống × Mức thiện cảm × Tính cách) từ dialogue.json và hiển thị nổi 3D ngay trên đầu dân làng.',
-        'Cân bằng pha thuốc trong PotionMixer: nén nhiều bình vào Large Flask để tiết kiệm slot và đặt block 3D; thuốc duy trì tăng thời gian cộng hưởng, nhưng thuốc tức thời bị hạ 1 cấp để không phá game.'
+        'Uy tín -100..+100 khóa trần trade/diệt quái tại +50 và kẹp đáy lỗi vặt tại -49.',
+        'Thoại tra theo Tình huống × Thiện cảm × Tính cách từ dialogue.json, hiện nổi 3D trên đầu.',
+        'Nghề Knight (5 cấp LanceItem) giữ làng cùng Iron Golem; khóa trạm nghề bằng sáp (WaxedJobSite).',
+        'PotionMixer nén bình 3D: tăng thời lượng thuốc duy trì nhưng giảm 1 cấp thuốc tức thời.'
       ],
       screenshots: [
         { src: './assets/screenshots/villager-knight-village.png', caption: 'Dân làng nghề Knight cưỡi ngựa cầm thương Lance cùng đồng đội giữ làng ven biển' },
@@ -172,13 +191,13 @@ window.PORTFOLIO_DATA = {
         { src: './assets/screenshots/villager-dialogue.png', caption: 'Dân làng ngoại hình mới (Book-Hat Librarian) hiện thoại nổi 3D trên đầu' }
       ],
       whatIDid: [
-        'Tái cấu trúc hệ thống giao dịch phụ thuộc uy tín từng người chơi (UUID riêng) thông qua VillagerDataAccessor và MerchantScreenMixin.',
-        'Xây dựng tuyến phòng thủ tự chủ cho làng: nghề Knight lên tới 5 cấp trang bị LanceItem & ngựa chiến, đi cùng Iron Golem được lọc lỗi đánh nhầm người thân thiện.',
-        'Thêm cơ chế WaxedJobSite cố định trạm nghề để người chơi quy hoạch làng không bị mất nghề, và TroughBlock giúp gia súc tự tìm máng ăn.'
+        'Lưu uy tín riêng từng UUID người chơi qua VillagerDataAccessor và cập nhật giá trên MerchantScreenMixin.',
+        'Xây dựng đội phòng thủ gồm Knight (5 cấp giáp/thương/ngựa) và Iron Golem lọc đánh nhầm.',
+        'Thêm máng ăn TroughBlock và hành vi EatFromTroughGoal cho gia súc tự tìm ăn.'
       ],
       notes: [
-        '50 file Java (6,713 dòng), 22 file Mixin và 96 file tài nguyên.',
-        'Đã build sạch ./gradlew build và kiểm chứng đồng bộ trong modpack chơi thật.'
+        '50 file Java (6,713 dòng), 22 Mixin, 96 resource.',
+        'Đã build sạch ./gradlew build và chạy trong modpack.'
       ],
       command: './gradlew build'
     }
@@ -188,7 +207,7 @@ window.PORTFOLIO_DATA = {
     {
       id: 'birdy',
       name: 'Birdy',
-      summary: 'Hệ sinh thái 20+ loài với kế thừa SharedFish/Shellfish, cá sấu 2 phần kèm nhịp giãy thoát và chu trình đất màu 3 vụ.',
+      summary: '20+ loài qua SharedFish/Shellfish, cá sấu 2 phần có giãy thoát và đất phân 3 vụ.',
       repoUrl: 'https://github.com/hdang68/Birdy',
       icon: './assets/icons/birdy.png',
       metrics: { loc: '10,613', java: '123', mixins: '28', jar: 'birdy-1.0.0.jar' },
@@ -197,17 +216,17 @@ window.PORTFOLIO_DATA = {
         { src: './assets/screenshots/birdy-crocodile-swamp.png', caption: 'Cá sấu 2 phần (CrocodilePartEntity) cùng đại bàng và cua trong đầm lầy ngập mặn' }
       ],
       whatIDid: [
-        'Gom hành vi sinh học chung vào lớp cha SharedFishEntity (9 loài cá) và ShellfishEntity (4 loài giáp xác) để giữ codebase sạch khi mở rộng số lượng loài.',
-        'Thiết kế tương tác thoát hiểm khi bị săn: cá sấu 2 phần thân ngoạm mục tiêu, buộc người chơi gửi gói tin C2S CrocodileEscapePayload để giãy thoát thay vì chịu chết thụ động.',
-        'Tạo vòng lặp nông nghiệp tự nhiên: gia súc tạo phân bón thành RichFarmlandBlock, giới hạn dưỡng chất đúng 3 vụ thu hoạch (3 → 2 → 1 → đất thường).'
+        'Gom logic chung cho 9 loài cá (SharedFishEntity) và 4 giáp xác (ShellfishEntity).',
+        'Cá sấu 2 phần ngoạm mục tiêu, mở gói tin C2S CrocodileEscapePayload để giãy thoát.',
+        'Gia súc tạo RichFarmlandBlock đủ dưỡng chất cho đúng 3 vụ thu hoạch.'
       ],
-      notes: ['123 file Java (10,613 dòng), 28 file Mixin, 272 file tài nguyên.'],
+      notes: ['123 file Java (10,613 dòng), 28 Mixin.'],
       command: './gradlew build'
     },
     {
       id: 'ready4war',
       name: 'Ready4War',
-      summary: 'Thiết kế cân bằng kéo xe theo giống thú (Ngựa/Lừa/La), công thành đa khối và tương thích tàu động Valkyrien Skies 2.',
+      summary: 'Cân bằng kéo xe theo Ngựa/Lừa/La, công thành đa khối và tương thích tàu VS2.',
       repoUrl: 'https://github.com/hdang68/Ready4War',
       icon: './assets/icons/ready4war.png',
       metrics: { loc: '4,932', java: '58', mixins: '3', jar: 'ready4war-1.0.0.jar' },
@@ -216,17 +235,17 @@ window.PORTFOLIO_DATA = {
         { src: './assets/screenshots/ready4war-sailboat.png', caption: 'Thuyền buồm SailboatEntity cập bến gỗ bên pháo phòng thủ ven vịnh' }
       ],
       whatIDid: [
-        'Cân bằng đặc tính phương tiện kéo trong CarriagePhysics: nhân đôi hệ số kéo khi đi cặp 2 con và phân biệt tỷ lệ kéo riêng giữa Ngựa, Lừa và La, kết hợp bám độ dốc địa hình.',
-        'Giải bài toán tương thích chéo không cứng thư viện: viết ValkyrienSkiesCompat dùng Java Reflection (setAccessible) để đổi tọa độ Shipyard sang World Space khi đặt pháo lên tàu VS2 mà không ép người chơi cài kèm mod ngoài.',
-        'Quản lý công trình lớn bằng khối lõi kết hợp khối phụ (BigDoorCore & BigDoorDummy) cho cổng thành và vũ khí công thành.'
+        'CarriagePhysics tính sức kéo riêng cho Ngựa/Lừa/La, nhân đôi khi kéo 2 con và bám dốc.',
+        'ValkyrienSkiesCompat dùng Java Reflection đổi tọa độ Shipyard → World Space không cần phụ thuộc cứng.',
+        'Quản lý cổng thành lớn qua khối lõi BigDoorCore kết hợp BigDoorDummy.'
       ],
-      notes: ['58 file Java (4,932 dòng), 3 file Mixin.'],
+      notes: ['58 file Java (4,932 dòng), 3 Mixin.'],
       command: './gradlew build'
     },
     {
       id: 'guardian',
       name: 'GuardianOfTheWorld',
-      summary: 'State machine bay 4 pha cho Griffin, vòng lặp biến hình Ngày–Đêm của Werewolf và Centaur Boss đa giai đoạn.',
+      summary: 'Griffin 4 pha bay/đáp, Werewolf biến hình Ngày–Đêm và Centaur Boss Nộ Lửa.',
       repoUrl: 'https://github.com/hdang68/GuardianOfTheWorld',
       icon: './assets/icons/guardian.png',
       metrics: { loc: '4,199', java: '31', mixins: '0', jar: 'guardian-1.0.0.jar' },
@@ -235,17 +254,17 @@ window.PORTFOLIO_DATA = {
         { src: './assets/screenshots/guardian-werewolf.png', caption: 'Werewolf biến hình sói khổng lồ vào ban đêm dưới trăng tròn' }
       ],
       whatIDid: [
-        'Giải quyết vấn đề AI bay hay rơi hoặc kẹt đất bằng máy trạng thái 4 pha cho Griffin (GROUNDED ↔ TAKEOFF ↔ FLYING ↔ LANDING), luân chuyển giữa MobNavigation mặt đất và BirdNavigation trên không.',
-        'Tạo nhịp chơi Ngày/Đêm cho Werewolf: tách hẳn thực thể Dạng Người (chiến đấu rìu/nỏ, làm nông) và Dạng Sói (hút máu hồi phục, tăng máu/sức mạnh đêm Trăng Tròn, chạy nhanh hơn khi máu thấp).',
-        'Xây dựng Centaur Boss (500 máu cơ bản, tự scale +200 máu mỗi người chơi thêm) kích hoạt giai đoạn Nộ Lửa khi xuống dưới 50% HP.'
+        'Griffin luân chuyển 4 trạng thái (GROUNDED ↔ TAKEOFF ↔ FLYING ↔ LANDING) giữa MobNavigation và BirdNavigation.',
+        'Werewolf tách Dạng Người và Dạng Sói hút máu, cường hóa vào đêm Trăng Tròn.',
+        'Centaur Boss (500 máu cơ bản, +200 mỗi người thêm) bật Nộ Lửa dưới 50% HP.'
       ],
-      notes: ['31 file Java (4,199 dòng), kiến trúc sạch không dùng Mixin.'],
+      notes: ['31 file Java (4,199 dòng), 0 Mixin.'],
       command: './gradlew build'
     },
     {
       id: 'bloodmoon',
       name: 'BloodMoon',
-      summary: 'Sự kiện Đêm Trăng Máu xác suất 10% vào Trăng Tròn: chặn ngủ qua đêm, phá rào cản an toàn và Sổ tay phân tích quái vật.',
+      summary: 'Trăng Máu 10% vào Trăng Tròn: nhuộm đỏ thế giới, chặn ngủ, phá block và Sổ tay 3D.',
       repoUrl: 'https://github.com/hdang68/BloodMoon',
       icon: './assets/icons/bloodmoon.png',
       metrics: { loc: '3,551', java: '37', mixins: '11', jar: 'BloodmoonMod-1.0.0.jar' },
@@ -254,11 +273,11 @@ window.PORTFOLIO_DATA = {
         { src: './assets/screenshots/bloodmoon-handbook.png', caption: 'Sổ tay Monster Handbook hiển thị model 3D và chỉ số từng quái vật' }
       ],
       whatIDid: [
-        'Tăng áp lực sinh tồn ban đêm có kiểm soát: khóa xác suất theo Seed + Ngày (10% vào đêm Trăng Tròn để tránh trick thoát game roll lại), chặn đặt giường ngủ qua đêm.',
-        'Chống chiến thuật núp trong nhà đất: bổ sung BloodMoonBreakBlockGoal để quái chủ động phá đường tiếp cận, kết hợp Mimic cải trang thành người chơi gây bất ngờ.',
-        'Biến thông tin quái vật thành phần thưởng khám phá: dùng MonsterHandbook (kế thừa Spyglass) soi từ khoảng cách 50 block để mở khóa chỉ số Máu/Sát thương/Điểm yếu 3D.'
+        'Tính tỉ lệ 10% đêm Trăng Tròn cố định theo Seed + Ngày, chặn giường ngủ qua đêm.',
+        'Thêm BloodMoonBreakBlockGoal chống chiến thuật núp tường và Mimic giả dạng người chơi.',
+        'MonsterHandbook (kế thừa Spyglass) soi từ 50 block để mở khóa trang chỉ số 3D.'
       ],
-      notes: ['37 file Java (3,551 dòng), 11 file Mixin.'],
+      notes: ['37 file Java (3,551 dòng), 11 Mixin.'],
       command: './gradlew build'
     }
   ]

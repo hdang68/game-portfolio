@@ -389,6 +389,36 @@ a {
   gap: 1.5rem;
 }
 
+/* Catan Deep Architecture Sub-grid */
+.catan-arch-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding-top: 1.05rem;
+  border-top: 1px solid var(--border);
+}
+
+.catan-arch-item {
+  background: rgba(11, 15, 23, 0.58);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.78rem 0.85rem;
+}
+
+.catan-arch-item strong {
+  display: block;
+  font-size: 0.81rem;
+  color: #fde68a;
+  margin-bottom: 0.25rem;
+}
+
+.catan-arch-item p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+}
+
 .flagship-summary {
   color: var(--text-muted);
   font-size: 0.94rem;
@@ -848,6 +878,7 @@ a {
   .pillars-grid {
     grid-template-columns: 1fr;
   }
+  .catan-arch-grid,
   .other-grid,
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -855,6 +886,7 @@ a {
 }
 
 @media (max-width: 640px) {
+  .catan-arch-grid,
   .other-grid,
   .modal-columns,
   .thumb-row {
