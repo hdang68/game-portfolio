@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hai Dang (Brynden) — Web Game &amp; Minecraft Mod Portfolio</title>
+  <title>Hai Dang (Brynden) — Game Design &amp; Gameplay Systems Portfolio</title>
   <meta
     name="description"
-    content="Portfolio của Hai Dang (Brynden): Web game Catan Online (Classic, Seafarers, Cờ Tỷ Phú) cùng hai mod SurvivalExtend và VillagerVjp cho Minecraft 1.21.1."
+    content="Portfolio của Hai Dang (Brynden): Thiết kế hệ thống game, luật multiplayer và cân bằng gameplay qua Catan Online, SurvivalExtend, VillagerVjp và các mod Minecraft 1.21.1."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,13 +23,14 @@
         <div class="brand-mark">HD</div>
         <div>
           <div class="brand-name">Hai Dang <span style="color: var(--amber);">· Brynden</span></div>
-          <div class="brand-sub">Web Game &amp; Minecraft Mod Developer</div>
+          <div class="brand-sub">Game Systems Designer &amp; Gameplay Developer</div>
         </div>
       </a>
       <nav class="nav-links" aria-label="Điều hướng">
+        <a href="#design-pillars">Tư duy thiết kế</a>
         <a href="#catan">Catan Online</a>
-        <a href="#featured-mods">SurvivalExtend &amp; VillagerVjp</a>
-        <a href="#other-mods">Mod khác</a>
+        <a href="#featured-mods">Survival &amp; NPC</a>
+        <a href="#other-mods">Hệ thống khác</a>
         <a href="https://github.com/hdang68" target="_blank" rel="noopener noreferrer" class="nav-gh">GitHub</a>
       </nav>
     </div>
@@ -39,15 +40,17 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <h1>Web Game Multiplayer &amp; <span class="accent">Minecraft Mod</span></h1>
+        <div class="section-kicker" style="margin-bottom: 0.65rem;">Game Design • Systems Logic • Multiplayer</div>
+        <h1>Thiết kế cơ chế game từ <span class="accent">bài toán cân bằng</span> và <span class="accent">tư duy hệ thống</span></h1>
         <p class="hero-lead">
-          Tổng hợp 3 dự án mình làm kỹ nhất: web chơi <strong>Catan &amp; Cờ Tỷ Phú</strong> qua mạng (Node.js / Socket.IO),
-          cùng hai mod <strong>SurvivalExtend</strong> và <strong>VillagerVjp</strong> cho Minecraft 1.21.1.
+          Xây dựng board game nhiều người chơi thời gian thực và các hệ thống sinh tồn, AI, kinh tế trong Minecraft 1.21.1.
+          Tập trung vào phân tích vòng lặp gameplay, chặn lỗ hổng khai thác và giải quyết các tình huống biên bằng luật chặt chẽ.
         </p>
 
         <div class="hero-actions">
-          <a href="#catan" class="btn btn-primary">Xem Catan Online</a>
-          <a href="#featured-mods" class="btn btn-secondary">Xem 2 Mod chính</a>
+          <a href="#design-pillars" class="btn btn-primary">Phân tích tư duy logic</a>
+          <a href="#catan" class="btn btn-secondary">Catan Online</a>
+          <a href="#featured-mods" class="btn btn-secondary">SurvivalExtend &amp; VillagerVjp</a>
           <a href="https://github.com/hdang68" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub @hdang68</a>
         </div>
 
@@ -55,12 +58,27 @@
       </div>
     </section>
 
-    <!-- Primary 1: Catan Online -->
+    <!-- Design Thinking & Logic Pillars -->
+    <section id="design-pillars" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Systems Design • Problem Breakdown</div>
+            <h2>Tư duy thiết kế &amp; Cách xử lý bài toán Logic</h2>
+          </div>
+          <p class="section-desc">Mỗi hệ thống bắt đầu từ một lỗ hổng trải nghiệm hoặc xung đột cân bằng, sau đó khóa lại bằng ràng buộc luật rõ ràng.</p>
+        </div>
+
+        <div id="pillarsGrid" class="pillars-grid"></div>
+      </div>
+    </section>
+
+    <!-- Multiplayer Strategy Game: Catan Online -->
     <section id="catan" class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-kicker">Dự án trọng tâm 1 • Web Game</div>
+            <div class="section-kicker">Board Game Multiplayer • Authoritative Rules Engine</div>
             <h2>Catan Online (Classic • Seafarers • Cờ Tỷ Phú)</h2>
           </div>
           <a href="https://github.com/hdang68/CantanByHdang" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
@@ -71,15 +89,15 @@
         <article class="flagship-card">
           <div>
             <div class="badge-row">
-              <span class="pill emerald">67 / 67 Test Pass</span>
-              <span class="pill amber">16,820 dòng JS</span>
-              <span class="pill sky">Node.js + Socket.IO 4.8</span>
-              <span class="pill">SVG + Web Audio</span>
+              <span class="pill emerald">67 / 67 Rule Tests Pass</span>
+              <span class="pill amber">Server-Authoritative</span>
+              <span class="pill sky">Classic • Seafarers • Monopoly</span>
+              <span class="pill">Zero-Leak PlayerView</span>
             </div>
 
             <p class="flagship-summary">
-              Web chơi board game nhiều người qua mạng. Luật chạy hoàn toàn trên server (<code>src/game/*</code>, <code>src/monopoly/*</code>),
-              client chỉ vẽ SVG và nhận phần dữ liệu được phép xem qua <code>getPlayerView()</code>.
+              Chuyển thể 3 bộ luật board game cổ điển sang môi trường web thời gian thực. Toàn bộ luật xây dựng, ngân hàng hữu hạn và pha đấu giá
+              chạy tập trung trên engine server thuần (<code>src/game/*</code>, <code>src/monopoly/*</code>); mỗi client chỉ dựng SVG từ phần trạng thái được phép nhìn qua <code>getPlayerView()</code>.
             </p>
 
             <div class="mode-tabs" role="tablist" aria-label="Chế độ chơi Catan Online">
@@ -91,7 +109,7 @@
             <div id="catanModeDetail" class="mode-detail-box"></div>
 
             <div class="action-row">
-              <button type="button" id="btnOpenCatanModal" class="btn btn-primary btn-sm">Chi tiết kỹ thuật</button>
+              <button type="button" id="btnOpenCatanModal" class="btn btn-primary btn-sm">Phân tích Logic &amp; Case Study</button>
               <button type="button" class="btn btn-secondary btn-sm" data-copy="npm install && npm test && npm start">Copy lệnh chạy</button>
             </div>
           </div>
@@ -119,29 +137,30 @@
       </div>
     </section>
 
-    <!-- Primary 2 & 3: SurvivalExtend & VillagerVjp -->
+    <!-- Core Sandbox Systems: SurvivalExtend & VillagerVjp -->
     <section id="featured-mods" class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-kicker emerald">Dự án trọng tâm 2 &amp; 3 • Minecraft 1.21.1 (Fabric / Java 21)</div>
+            <div class="section-kicker emerald">Systems &amp; AI Design • Minecraft 1.21.1</div>
             <h2>SurvivalExtend &amp; VillagerVjp</h2>
           </div>
-          <p class="section-desc">Hai mod mình đầu tư nhiều nhất, đã build ra <code>.jar</code> và chạy trực tiếp trong modpack chơi hàng ngày.</p>
+          <p class="section-desc">Thiết kế vòng lặp sinh tồn đa biến theo môi trường và tái cấu trúc kinh tế, uy tín, thoại ngữ cảnh cho NPC.</p>
         </div>
 
         <div id="featuredModsGrid" class="featured-grid"></div>
       </div>
     </section>
 
-    <!-- Secondary: Other 4 Mods -->
+    <!-- Specialized Gameplay Systems -->
     <section id="other-mods" class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-kicker sky">Phụ lục • Mod khác đã hoàn thiện</div>
-            <h2>4 Mod Minecraft khác</h2>
+            <div class="section-kicker sky">Specialized Systems • AI, Physics &amp; World Events</div>
+            <h2>Các hệ thống Gameplay khác</h2>
           </div>
+          <p class="section-desc">Các mô-đun độc lập xử lý AI đa phần thân, vật lý xe kéo theo địa hình, chuyển tọa độ tàu động và sự kiện toàn thế giới.</p>
         </div>
 
         <div id="otherModsGrid" class="other-grid"></div>

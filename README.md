@@ -1,8 +1,8 @@
-# Game Portfolio — Hai Dang (Brynden)
+# Game Systems & Design Portfolio — Hai Dang (Brynden)
 
-Trang tổng hợp dự án game của **Hai Dang** (`Brynden`), tập trung vào:
-- **Catan Online** (`Node.js`, `Socket.IO`, `SVG`) — Catan Classic, Seafarers & Cờ Tỷ Phú (`67/67` test pass)
-- **SurvivalExtend** (`Minecraft 1.21.1 / Fabric`) — 4 mùa, nhiệt độ, độ khát, 6 nhóm dinh dưỡng
-- **VillagerVjp** (`Minecraft 1.21.1 / Fabric`) — Nghề Knight, điểm thiện cảm, thoại JSON, trộn thuốc
+Portfolio thiết kế cơ chế game, luật multiplayer và tư duy giải quyết bài toán logic qua 7 dự án:
 
-Kèm phần phụ lục cho 4 mod khác đã build `.jar` (`Birdy`, `Ready4War`, `GuardianOfTheWorld`, `BloodMoon`).
+- **Catan Online** (`Node.js`, `Socket.IO`, `SVG`) — Engine luật server-authoritative cho Catan Classic, Seafarers (4 kịch bản) và Cờ Tỷ Phú (`67 / 67` test pass)
+- **SurvivalExtend** (`Minecraft 1.21.1 / Fabric`) — Vòng lặp sinh tồn liên hoàn 4 mùa, thân nhiệt 3×3 chunk, chất lượng nguồn nước và chuyển hóa 6 nhóm dinh dưỡng
+- **VillagerVjp** (`Minecraft 1.21.1 / Fabric`) — Thang uy tín bất đối xứng `-100..+100`, đối thoại 3 tầng JSON, nghề Knight và cân bằng pha thuốc cộng hưởng
+- **Hệ thống chuyên biệt:** **Birdy**, **Ready4War**, **GuardianOfTheWorld** và **BloodMoon**

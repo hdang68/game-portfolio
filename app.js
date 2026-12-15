@@ -1,7 +1,8 @@
 (() => {
-  const { PROFILE, CATAN, FEATURED_MODS, OTHER_MODS } = window.PORTFOLIO_DATA;
+  const { PROFILE, DESIGN_PILLARS, CATAN, FEATURED_MODS, OTHER_MODS } = window.PORTFOLIO_DATA;
 
   const statsGrid = document.getElementById('statsGrid');
+  const pillarsGrid = document.getElementById('pillarsGrid');
   const catanModeDetail = document.getElementById('catanModeDetail');
   const catanMainImg = document.getElementById('catanMainImg');
   const catanMainCap = document.getElementById('catanMainCap');
@@ -26,9 +27,24 @@
         <div class="stat-card">
           <div class="stat-value">${s.value}</div>
           <div class="stat-label">${s.label}</div>
+          ${s.sub ? `<div class="stat-sub">${s.sub}</div>` : ''}
         </div>`
       )
       .join('');
+  }
+
+  function renderDesignPillars() {
+    if (!pillarsGrid || !Array.isArray(DESIGN_PILLARS)) return;
+    pillarsGrid.innerHTML = DESIGN_PILLARS.map(
+      (p) => `
+      <article class="pillar-card">
+        <div class="pillar-tag">${p.domain}</div>
+        <h3>${p.title}</h3>
+        <p class="pillar-block"><strong>Bài toán:</strong> ${p.problem}</p>
+        <p class="pillar-block"><strong>Cơ chế &amp; Logic:</strong> ${p.logic}</p>
+        <div class="pillar-foot">${p.project}</div>
+      </article>`
+    ).join('');
   }
 
   function renderCatanMode(key) {
@@ -101,9 +117,9 @@
           </div>
 
           <div class="mod-metrics">
-            <div><strong>${mod.metrics.loc}</strong><span>Java LOC</span></div>
-            <div><strong>${mod.metrics.java}</strong><span>Java Files</span></div>
-            <div><strong>${mod.metrics.mixins}</strong><span>Mixins</span></div>
+            <div><strong>${mod.designPillars[0].value}</strong><span>${mod.designPillars[0].label}</span></div>
+            <div><strong>${mod.designPillars[1].value}</strong><span>${mod.designPillars[1].label}</span></div>
+            <div><strong>${mod.designPillars[2].value}</strong><span>${mod.designPillars[2].label}</span></div>
           </div>
 
           <div class="badge-row" style="margin-bottom: 0;">
@@ -115,8 +131,8 @@
           </ul>
 
           <div class="action-row" style="justify-content: space-between; margin-top: auto;">
-            <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-dim);">${mod.metrics.jar}</span>
-            <button type="button" class="btn btn-secondary btn-sm" data-open-id="${mod.id}">Chi tiết code</button>
+            <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-dim);">${mod.metrics.loc} LOC • ${mod.metrics.java} Java • ${mod.metrics.mixins} Mixin</span>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-id="${mod.id}">Phân tích Logic</button>
           </div>
         </article>
       `;
@@ -177,11 +193,11 @@
       ${galleryHtml}
       <div class="modal-columns">
         <div class="modal-box">
-          <h4>Phần đã làm trong code</h4>
+          <h4>Bài toán thiết kế &amp; Logic xử lý</h4>
           <ul>${item.whatIDid.map((x) => `<li>${x}</li>`).join('')}</ul>
         </div>
         <div class="modal-box">
-          <h4>Kiểm chứng &amp; Ghi chú</h4>
+          <h4>Kiểm chứng &amp; Triển khai</h4>
           <ul>${item.notes.map((n) => `<li>${n}</li>`).join('')}</ul>
         </div>
       </div>
@@ -289,6 +305,7 @@
   });
 
   renderStats();
+  renderDesignPillars();
   renderCatanMode('classic');
   renderCatanPreview('board');
   renderFeaturedMods();
