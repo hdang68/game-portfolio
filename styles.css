@@ -596,6 +596,16 @@ a {
   flex-shrink: 0;
 }
 
+.compact-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: #090d14;
+  cursor: zoom-in;
+}
+
 .compact-summary {
   font-size: 0.82rem;
   color: var(--text-muted);

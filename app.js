@@ -125,7 +125,9 @@
 
   function renderOtherMods() {
     otherModsGrid.innerHTML = OTHER_MODS.map(
-      (mod) => `
+      (mod) => {
+        const thumb = mod.screenshots && mod.screenshots[0];
+        return `
       <article class="compact-card">
         <div class="compact-head">
           <img class="compact-icon" src="${mod.icon}" alt="Icon ${mod.name}" />
@@ -134,12 +136,18 @@
             <div class="compact-meta">${mod.metrics.loc} LOC • ${mod.metrics.java} file</div>
           </div>
         </div>
+        ${
+          thumb
+            ? `<img class="compact-thumb" src="${thumb.src}" alt="${thumb.caption}" data-lightbox-src="${thumb.src}" data-lightbox-cap="${thumb.caption}" />`
+            : ''
+        }
         <p class="compact-summary">${mod.summary}</p>
         <div class="action-row" style="justify-content: space-between;">
           <a href="${mod.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub ↗</a>
-          <button type="button" class="btn btn-secondary btn-sm" data-open-id="${mod.id}">Chi tiết</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-open-id="${mod.id}">Chi tiết (${(mod.screenshots || []).length} ảnh)</button>
         </div>
-      </article>`
+      </article>`;
+      }
     ).join('');
   }
 

@@ -93,10 +93,10 @@ window.PORTFOLIO_DATA = {
         'Khối ClimateControllerBlock (có GUI), thiếu ngủ (InsomniaManager), trọng lượng giáp và 13 món ăn đặt lên đĩa.'
       ],
       screenshots: [
-        { src: './assets/screenshots/survival-nutrition-hud.png', caption: 'Bảng 6 nhóm dinh dưỡng trong kho đồ (Day 71)' },
-        { src: './assets/screenshots/survival-hud-climate.png', caption: 'HUD nhiệt độ 23°C và thanh độ khát' },
-        { src: './assets/screenshots/survival-cold-climate.png', caption: 'Nhiệt kế lạnh 12°C và 3 phù phép Acclimation / Cooling / Warming' },
-        { src: './assets/screenshots/survival-modpack-overlook.png', caption: 'Chạy thực tế chung với mod Birdy trong modpack' }
+        { src: './assets/screenshots/survival-seasons-autumn.png', caption: 'Mùa thu đổi màu lá cây, Water Skin cầm tay cùng HUD nhiệt độ và độ khát' },
+        { src: './assets/screenshots/survival-winter-freeze.png', caption: 'Mùa đông tuyết rơi kèm biểu tượng đóng băng và thanh khát khi thân nhiệt tụt' },
+        { src: './assets/screenshots/survival-nutrition-hud.png', caption: 'Bảng 6 nhóm dinh dưỡng (Day 71) và bộ vật phẩm Water Skin, Plate, Climate Controller' },
+        { src: './assets/screenshots/survival-table-food.png', caption: 'Món ăn đặt 3D trên đĩa (Plate) cùng Climate Controller bên lửa trại' }
       ],
       whatIDid: [
         'Dùng Cardinal Components API (temperature, thirst, nutrition) để lưu NBT và tự đồng bộ server–client.',
@@ -124,8 +124,10 @@ window.PORTFOLIO_DATA = {
         'Trộn thuốc cộng hưởng (PotionMixer) trong Large Flask và đặt bình thuốc 3D ra đất (Shift + Click), thêm máng ăn gia súc (TroughBlock).'
       ],
       screenshots: [
-        { src: './assets/screenshots/villager-knight-village.png', caption: 'Dân làng nghề Knight cầm vũ khí, trạm nghề phủ sáp và Iron Golem' },
-        { src: './assets/screenshots/villager-flasks.png', caption: 'Bình thuốc 3D (FlaskBlock / LargeFlaskItem) đặt trực tiếp xuống đất' }
+        { src: './assets/screenshots/villager-knight-village.png', caption: 'Dân làng nghề Knight cưỡi ngựa cầm thương Lance cùng đồng đội giữ làng ven biển' },
+        { src: './assets/screenshots/villager-flasks.png', caption: 'Bình thuốc 3D phát sáng đặt cạnh Brewing Stand và máng ăn gia súc Trough' },
+        { src: './assets/screenshots/villager-trade-affinity.png', caption: 'Giao diện trade hiện biểu tượng House Affinity và giá đổi theo uy tín' },
+        { src: './assets/screenshots/villager-dialogue.png', caption: 'Dân làng ngoại hình mới (Book-Hat Librarian) hiện thoại nổi 3D trên đầu' }
       ],
       whatIDid: [
         'Gắn dữ liệu thiện cảm và tài năng thẳng vào VillagerEntity qua VillagerDataAccessor, VillagerTalentAccessor và Mixin.',
@@ -149,8 +151,8 @@ window.PORTFOLIO_DATA = {
       icon: './assets/icons/birdy.png',
       metrics: { loc: '10,613', java: '123', mixins: '28', jar: 'birdy-1.0.0.jar' },
       screenshots: [
-        { src: './assets/screenshots/birdy-crocodile-swamp.png', caption: 'Cá sấu 2 phần (CrocodilePartEntity) trong đầm lầy' },
-        { src: './assets/screenshots/birdy-custom-cattle.png', caption: 'Đàn bò tùy biến bên sông' }
+        { src: './assets/screenshots/birdy-custom-cattle.png', caption: 'Voi, hổ, sư tử, gấu xám, gà trống và bù nhìn Scarecrow trên bãi cỏ ven hồ' },
+        { src: './assets/screenshots/birdy-crocodile-swamp.png', caption: 'Cá sấu 2 phần (CrocodilePartEntity) cùng đại bàng và cua trong đầm lầy ngập mặn' }
       ],
       whatIDid: [
         'Gom 9 loài cá vào lớp chung SharedFishEntity và 4 giáp xác vào ShellfishEntity để đỡ lặp code.',
@@ -168,8 +170,8 @@ window.PORTFOLIO_DATA = {
       icon: './assets/icons/ready4war.png',
       metrics: { loc: '4,932', java: '58', mixins: '3', jar: 'ready4war-1.0.0.jar' },
       screenshots: [
-        { src: './assets/screenshots/ready4war-carriage-horses.png', caption: 'Xe ngựa kéo 2 ngựa bám địa hình dốc' },
-        { src: './assets/screenshots/ready4war-carriage-pov.png', caption: 'Góc nhìn người lái xe ngựa' }
+        { src: './assets/screenshots/ready4war-carriage-horses.png', caption: 'Cổng thành BigDoorCore, hàng rào chông, máy bắn đá, pháo và xe 2 ngựa chở đá' },
+        { src: './assets/screenshots/ready4war-sailboat.png', caption: 'Thuyền buồm SailboatEntity cập bến gỗ bên pháo phòng thủ ven vịnh' }
       ],
       whatIDid: [
         'Viết ValkyrienSkiesCompat bằng Java Reflection để đổi tọa độ Ship-to-World khi đặt pháo lên tàu VS2, không cần cài kèm VS2 vẫn chạy bình thường.',
@@ -186,7 +188,8 @@ window.PORTFOLIO_DATA = {
       icon: './assets/icons/guardian.png',
       metrics: { loc: '4,199', java: '31', mixins: '0', jar: 'guardian-1.0.0.jar' },
       screenshots: [
-        { src: './assets/screenshots/guardian-griffin.png', caption: 'Griffin dùng GeckoLib và state machine bay/đáp' }
+        { src: './assets/screenshots/guardian-griffin.png', caption: 'Manticore, Centaur boss và Griffin tạo hình GeckoLib trên triền cỏ ban ngày' },
+        { src: './assets/screenshots/guardian-werewolf.png', caption: 'Werewolf biến hình sói khổng lồ vào ban đêm dưới trăng tròn' }
       ],
       whatIDid: [
         'GriffinEntity chuyển qua lại giữa MobNavigation và BirdNavigation theo 4 trạng thái GROUNDED, TAKEOFF, FLYING, LANDING.',
@@ -202,7 +205,10 @@ window.PORTFOLIO_DATA = {
       repoUrl: 'https://github.com/hdang68/BloodMoon',
       icon: './assets/icons/bloodmoon.png',
       metrics: { loc: '3,551', java: '37', mixins: '11', jar: 'BloodmoonMod-1.0.0.jar' },
-      screenshots: [],
+      screenshots: [
+        { src: './assets/screenshots/bloodmoon-horde.png', caption: 'Bầu trời và nước giếng làng nhuộm đỏ cùng Mimic, Elite Skeleton, Ghoul và Elite Zombie' },
+        { src: './assets/screenshots/bloodmoon-handbook.png', caption: 'Sổ tay Monster Handbook hiển thị model 3D và chỉ số từng quái vật' }
+      ],
       whatIDid: [
         'Can thiệp màu trời, sương mù và nước qua BackgroundRendererMixin, WorldRendererMixin, DimensionEffectsMixin.',
         'Quái có AI đập block (BloodMoonBreakBlockGoal), Sổ tay Quái vật đồng bộ theo người chơi qua payload S2C.'
