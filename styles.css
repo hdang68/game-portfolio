@@ -560,11 +560,11 @@ a {
 .mod-media-fallback {
   width: 100%;
   height: 100%;
-  padding: 0.95rem 1rem;
+  padding: 0.78rem 0.9rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.45rem;
+  gap: 0.35rem;
   background:
     radial-gradient(circle at 80% 20%, rgba(244, 63, 94, 0.22), transparent 55%),
     linear-gradient(145deg, #170f18, #0d121c);
@@ -573,14 +573,14 @@ a {
 .fallback-top {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
 }
 
 .fallback-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  padding: 4px;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  padding: 3px;
   background: rgba(11, 15, 23, 0.88);
   border: 1px solid var(--border-strong);
   image-rendering: pixelated;
@@ -589,22 +589,22 @@ a {
 
 .mod-media-fallback .fallback-tag {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   color: #fda4af;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
 .mod-media-fallback .fallback-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.32rem;
+  gap: 0.28rem;
 }
 
 .mod-media-fallback .fallback-list span {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  padding: 0.18rem 0.42rem;
-  border-radius: 6px;
+  font-size: 0.65rem;
+  padding: 0.14rem 0.38rem;
+  border-radius: 5px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(244, 63, 94, 0.28);
   color: #fecdd3;
