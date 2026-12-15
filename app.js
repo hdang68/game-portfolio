@@ -1,105 +1,157 @@
 (() => {
-  const { PORTFOLIO_PROFILE, CATAN_MODES, CATAN_CASE_STUDY, MINECRAFT_MODS } = window.PORTFOLIO_DATA;
+  const { PROFILE, CATAN, FEATURED_MODS, OTHER_MODS } = window.PORTFOLIO_DATA;
 
-const statsGrid = document.getElementById('statsGrid');
-const catanModeDetail = document.getElementById('catanModeDetail');
-const modsGrid = document.getElementById('modsGrid');
-const caseModal = document.getElementById('caseModal');
-const modalKicker = document.getElementById('modalKicker');
-const modalTitle = document.getElementById('modalTitle');
-const modalSub = document.getElementById('modalSub');
-const modalBody = document.getElementById('modalBody');
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightboxImg');
-const lightboxCaption = document.getElementById('lightboxCaption');
+  const statsGrid = document.getElementById('statsGrid');
+  const catanModeDetail = document.getElementById('catanModeDetail');
+  const catanMainImg = document.getElementById('catanMainImg');
+  const catanMainCap = document.getElementById('catanMainCap');
+  const catanThumbs = document.getElementById('catanThumbs');
+  const featuredModsGrid = document.getElementById('featuredModsGrid');
+  const otherModsGrid = document.getElementById('otherModsGrid');
 
-function renderStats() {
-  statsGrid.innerHTML = PORTFOLIO_PROFILE.stats
-    .map(
-      (s) => `
-      <div class="stat-card">
-        <div class="stat-value">${s.value}</div>
-        <div class="stat-label">${s.label}</div>
-      </div>`
-    )
-    .join('');
-}
+  const caseModal = document.getElementById('caseModal');
+  const modalKicker = document.getElementById('modalKicker');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalSub = document.getElementById('modalSub');
+  const modalBody = document.getElementById('modalBody');
 
-function renderCatanMode(modeKey) {
-  const mode = CATAN_MODES[modeKey] || CATAN_MODES.classic;
-  catanModeDetail.innerHTML = `
-    <h4>${mode.title}</h4>
-    <ul>
-      ${mode.bullets.map((b) => `<li>${b}</li>`).join('')}
-    </ul>
-  `;
-}
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
 
-function renderMods(filter = 'all') {
-  const items = filter === 'all' ? MINECRAFT_MODS : MINECRAFT_MODS.filter((m) => m.category === filter);
+  function renderStats() {
+    statsGrid.innerHTML = PROFILE.stats
+      .map(
+        (s) => `
+        <div class="stat-card">
+          <div class="stat-value">${s.value}</div>
+          <div class="stat-label">${s.label}</div>
+        </div>`
+      )
+      .join('');
+  }
 
-  modsGrid.innerHTML = items
-    .map((mod) => {
-      const heroShot = mod.screenshots[0];
-      const mediaHtml = heroShot
-        ? `<img class="shot" src="${heroShot.src}" alt="${mod.name}" data-lightbox-src="${heroShot.src}" data-lightbox-cap="${heroShot.caption}" />
-           <div class="mod-icon-badge" title="${mod.name}">
-             <img src="${mod.icon}" alt="Icon ${mod.name}" />
-           </div>`
-        : `<div class="mod-media-fallback">
-            <div class="fallback-top">
-              <img class="fallback-icon" src="${mod.icon}" alt="Icon ${mod.name}" />
-              <div class="fallback-tag">CLIENT RENDER MIXINS &amp; EVENT DIRECTOR</div>
-            </div>
-            <div class="fallback-list">
-              ${(mod.fallbackMixins || []).map((x) => `<span>${x}</span>`).join('')}
-            </div>
-            <div style="font-size: 0.72rem; color: var(--text-muted);">Hiển thị module cốt lõi từ mã nguồn</div>
-          </div>`;
+  function renderCatanMode(key) {
+    const mode = CATAN.modes[key] || CATAN.modes.classic;
+    catanModeDetail.innerHTML = `
+      <h4>${mode.title}</h4>
+      <ul>${mode.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>
+    `;
+  }
 
+  function renderCatanPreview(shotId = 'board') {
+    const shot = CATAN.screenshots.find((s) => s.id === shotId) || CATAN.screenshots[0];
+    catanMainImg.src = shot.src;
+    catanMainImg.alt = shot.label;
+    catanMainImg.dataset.lightboxSrc = shot.src;
+    catanMainImg.dataset.lightboxCap = shot.caption;
+    catanMainCap.textContent = shot.caption;
+
+    catanThumbs.innerHTML = CATAN.screenshots
+      .map(
+        (s) => `
+        <button type="button" class="thumb-btn ${s.id === shot.id ? 'active' : ''}" data-catan-shot="${s.id}">
+          ${s.label}
+        </button>`
+      )
+      .join('');
+  }
+
+  function renderFeaturedMods() {
+    featuredModsGrid.innerHTML = FEATURED_MODS.map((mod) => {
+      const first = mod.screenshots[0];
       return `
-        <article class="mod-card">
-          <div class="mod-media">
-            ${mediaHtml}
+        <article class="featured-mod-card" data-featured-id="${mod.id}">
+          <div class="featured-head">
+            <div class="featured-title-wrap">
+              <img class="mod-icon-sq" src="${mod.icon}" alt="Icon ${mod.name}" />
+              <div>
+                <h3 style="font-size: 1.2rem;">${mod.name}</h3>
+                <div class="featured-sub">${mod.subtitle}</div>
+              </div>
+            </div>
+            <a href="${mod.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub ↗</a>
           </div>
-          <div class="mod-body">
-            <div class="mod-header-row">
-              <h3 class="mod-title">${mod.name}</h3>
-              <span class="mod-jar">${mod.categoryLabel}</span>
-            </div>
-            <p class="mod-subtitle">${mod.tagline}</p>
 
-            <div class="mod-metrics">
-              <div><strong>${mod.metrics.loc}</strong><span>Java LOC</span></div>
-              <div><strong>${mod.metrics.javaFiles}</strong><span>Java Files</span></div>
-              <div><strong>${mod.metrics.mixins}</strong><span>Mixins</span></div>
+          <div class="featured-gallery">
+            <div class="preview-frame">
+              <img
+                class="featured-main-img"
+                src="${first.src}"
+                alt="${mod.name}"
+                data-lightbox-src="${first.src}"
+                data-lightbox-cap="${first.caption}"
+              />
+              <div class="preview-caption featured-main-cap">${first.caption}</div>
             </div>
+            <div class="featured-gallery-thumbs">
+              ${mod.screenshots
+                .map(
+                  (s, idx) => `
+                  <button
+                    type="button"
+                    class="${idx === 0 ? 'active' : ''}"
+                    data-mod-shot="${mod.id}:${idx}"
+                  >
+                    Ảnh ${idx + 1}
+                  </button>`
+                )
+                .join('')}
+            </div>
+          </div>
 
-            <div class="badge-row" style="margin-bottom: 0.85rem;">
-              ${mod.tags.map((t) => `<span class="pill">${t}</span>`).join('')}
-            </div>
+          <div class="mod-metrics">
+            <div><strong>${mod.metrics.loc}</strong><span>Java LOC</span></div>
+            <div><strong>${mod.metrics.java}</strong><span>Java Files</span></div>
+            <div><strong>${mod.metrics.mixins}</strong><span>Mixins</span></div>
+          </div>
 
-            <div class="mod-footer">
-              <span class="mod-footer-jar" title="${mod.metrics.jar}">${mod.metrics.jar}</span>
-              <button type="button" class="btn btn-secondary btn-sm" data-mod-id="${mod.id}">Case Study</button>
-            </div>
+          <div class="badge-row" style="margin-bottom: 0;">
+            ${mod.tags.map((t) => `<span class="pill emerald">${t}</span>`).join('')}
+          </div>
+
+          <ul class="bullet-list">
+            ${mod.bullets.map((b) => `<li>${b}</li>`).join('')}
+          </ul>
+
+          <div class="action-row" style="justify-content: space-between; margin-top: auto;">
+            <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-dim);">${mod.metrics.jar}</span>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-id="${mod.id}">Chi tiết code</button>
           </div>
         </article>
       `;
-    })
-    .join('');
-}
+    }).join('');
+  }
 
-function openCaseStudy(item, isCatan = false) {
-  modalKicker.textContent = isCatan ? 'Flagship #1 • Real-Time Multiplayer Web Game' : `Minecraft 1.21.1 Fabric Mod • ${item.metrics.jar}`;
-  modalTitle.textContent = isCatan ? item.title : `${item.name} — ${item.tagline}`;
-  modalSub.textContent = isCatan
-    ? item.subtitle
-    : `${item.metrics.javaFiles} Java files • ${item.metrics.loc} LOC • ${item.metrics.mixins} Mixin files • ${item.metrics.resources} resource files`;
+  function renderOtherMods() {
+    otherModsGrid.innerHTML = OTHER_MODS.map(
+      (mod) => `
+      <article class="compact-card">
+        <div class="compact-head">
+          <img class="compact-icon" src="${mod.icon}" alt="Icon ${mod.name}" />
+          <div>
+            <h3 style="font-size: 0.98rem;">${mod.name}</h3>
+            <div class="compact-meta">${mod.metrics.loc} LOC • ${mod.metrics.java} file</div>
+          </div>
+        </div>
+        <p class="compact-summary">${mod.summary}</p>
+        <div class="action-row" style="justify-content: space-between;">
+          <a href="${mod.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub ↗</a>
+          <button type="button" class="btn btn-secondary btn-sm" data-open-id="${mod.id}">Chi tiết</button>
+        </div>
+      </article>`
+    ).join('');
+  }
 
-  const gallery = isCatan ? item.gallery : item.screenshots;
-  const galleryHtml =
-    gallery && gallery.length > 0
+  function openModal(item, isCatan = false) {
+    modalKicker.textContent = isCatan ? 'Web Game • Node.js / Socket.IO' : `Minecraft 1.21.1 • ${item.metrics.jar}`;
+    modalTitle.textContent = isCatan ? item.title : item.name;
+    modalSub.textContent = isCatan
+      ? item.subtitle
+      : `${item.metrics.java} file Java • ${item.metrics.loc} dòng • ${item.metrics.mixins} Mixin`;
+
+    const gallery = isCatan ? CATAN.screenshots : item.screenshots || [];
+    const galleryHtml = gallery.length
       ? `<div class="modal-gallery">
           ${gallery
             .map(
@@ -113,112 +165,124 @@ function openCaseStudy(item, isCatan = false) {
         </div>`
       : '';
 
-  modalBody.innerHTML = `
-    ${galleryHtml}
-    <div class="modal-columns">
-      <div class="modal-box">
-        <h4>Bài toán &amp; Thách thức</h4>
-        <ul>${item.problem.map((p) => `<li>${p}</li>`).join('')}</ul>
+    modalBody.innerHTML = `
+      ${galleryHtml}
+      <div class="modal-columns">
+        <div class="modal-box">
+          <h4>Phần đã làm trong code</h4>
+          <ul>${item.whatIDid.map((x) => `<li>${x}</li>`).join('')}</ul>
+        </div>
+        <div class="modal-box">
+          <h4>Kiểm chứng &amp; Ghi chú</h4>
+          <ul>${item.notes.map((n) => `<li>${n}</li>`).join('')}</ul>
+        </div>
       </div>
-      <div class="modal-box">
-        <h4>Kiến trúc &amp; Giải pháp triển khai</h4>
-        <ul>${item.architecture.map((a) => `<li>${a}</li>`).join('')}</ul>
+      <div class="cmd-box">
+        <span>${item.command}</span>
+        <div class="action-row">
+          <a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Mở GitHub ↗</a>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy="${item.command}">Copy</button>
+        </div>
       </div>
-    </div>
-    <div class="cmd-box">
-      <span>${item.command}</span>
-      <button type="button" class="btn btn-secondary btn-sm" data-copy="${item.command}">Sao chép lệnh</button>
-    </div>
-  `;
+    `;
+    caseModal.classList.add('open');
+  }
 
-  caseModal.classList.add('open');
-}
+  function openLightbox(src, cap) {
+    lightboxImg.src = src;
+    lightboxImg.alt = cap || '';
+    lightboxCaption.textContent = cap || '';
+    lightbox.classList.add('open');
+  }
 
-function closeModal() {
-  caseModal.classList.remove('open');
-}
-
-function openLightbox(src, cap) {
-  lightboxImg.src = src;
-  lightboxImg.alt = cap || 'Ảnh minh họa dự án';
-  lightboxCaption.textContent = cap || '';
-  lightbox.classList.add('open');
-}
-
-function closeLightbox() {
-  lightbox.classList.remove('open');
-}
-
-// Event bindings
-document.querySelectorAll('.mode-tab').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.mode-tab').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderCatanMode(btn.dataset.mode);
+  document.querySelectorAll('.mode-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mode-tab').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCatanMode(btn.dataset.mode);
+    });
   });
-});
 
-document.querySelectorAll('.filter-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderMods(btn.dataset.filter);
+  document.getElementById('btnOpenCatanModal').addEventListener('click', () => {
+    openModal(CATAN.caseStudy, true);
   });
-});
 
-document.getElementById('btnOpenCatanModal').addEventListener('click', () => {
-  openCaseStudy(CATAN_CASE_STUDY, true);
-});
+  document.getElementById('btnCloseModal').addEventListener('click', () => caseModal.classList.remove('open'));
+  caseModal.addEventListener('click', (e) => {
+    if (e.target === caseModal) caseModal.classList.remove('open');
+  });
 
-document.getElementById('btnCloseModal').addEventListener('click', closeModal);
-caseModal.addEventListener('click', (e) => {
-  if (e.target === caseModal) closeModal();
-});
+  document.getElementById('btnCloseLightbox').addEventListener('click', () => lightbox.classList.remove('open'));
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) lightbox.classList.remove('open');
+  });
 
-document.getElementById('btnCloseLightbox').addEventListener('click', closeLightbox);
-lightbox.addEventListener('click', (e) => {
-  if (e.target === lightbox) closeLightbox();
-});
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    if (lightbox.classList.contains('open')) closeLightbox();
-    else if (caseModal.classList.contains('open')) closeModal();
-  }
-});
-
-document.addEventListener('click', async (e) => {
-  const modBtn = e.target.closest('[data-mod-id]');
-  if (modBtn) {
-    const found = MINECRAFT_MODS.find((m) => m.id === modBtn.dataset.modId);
-    if (found) openCaseStudy(found, false);
-    return;
-  }
-
-  const lbImg = e.target.closest('[data-lightbox-src]');
-  if (lbImg) {
-    openLightbox(lbImg.dataset.lightboxSrc, lbImg.dataset.lightboxCap);
-    return;
-  }
-
-  const copyBtn = e.target.closest('[data-copy]');
-  if (copyBtn) {
-    const text = copyBtn.dataset.copy;
-    try {
-      await navigator.clipboard.writeText(text);
-      const prev = copyBtn.textContent;
-      copyBtn.textContent = 'Đã sao chép!';
-      setTimeout(() => {
-        copyBtn.textContent = prev;
-      }, 1500);
-    } catch {
-      // Clipboard fallback when opened via file:// without permissions
-      window.prompt('Sao chép lệnh bên dưới:', text);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (lightbox.classList.contains('open')) lightbox.classList.remove('open');
+      else if (caseModal.classList.contains('open')) caseModal.classList.remove('open');
     }
-  }
-});
+  });
 
-renderStats();
-renderCatanMode('classic');
-renderMods('all');
+  document.addEventListener('click', async (e) => {
+    const catanThumb = e.target.closest('[data-catan-shot]');
+    if (catanThumb) {
+      renderCatanPreview(catanThumb.dataset.catanShot);
+      return;
+    }
+
+    const modShotBtn = e.target.closest('[data-mod-shot]');
+    if (modShotBtn) {
+      const [modId, idxStr] = modShotBtn.dataset.modShot.split(':');
+      const mod = FEATURED_MODS.find((m) => m.id === modId);
+      const idx = Number(idxStr);
+      if (mod && mod.screenshots[idx]) {
+        const card = modShotBtn.closest('[data-featured-id]');
+        const img = card.querySelector('.featured-main-img');
+        const cap = card.querySelector('.featured-main-cap');
+        img.src = mod.screenshots[idx].src;
+        img.dataset.lightboxSrc = mod.screenshots[idx].src;
+        img.dataset.lightboxCap = mod.screenshots[idx].caption;
+        cap.textContent = mod.screenshots[idx].caption;
+        card.querySelectorAll('[data-mod-shot]').forEach((b) => b.classList.remove('active'));
+        modShotBtn.classList.add('active');
+      }
+      return;
+    }
+
+    const openBtn = e.target.closest('[data-open-id]');
+    if (openBtn) {
+      const allMods = [...FEATURED_MODS, ...OTHER_MODS];
+      const mod = allMods.find((m) => m.id === openBtn.dataset.openId);
+      if (mod) openModal(mod, false);
+      return;
+    }
+
+    const lbImg = e.target.closest('[data-lightbox-src]');
+    if (lbImg) {
+      openLightbox(lbImg.dataset.lightboxSrc, lbImg.dataset.lightboxCap);
+      return;
+    }
+
+    const copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) {
+      const text = copyBtn.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(text);
+        const prev = copyBtn.textContent;
+        copyBtn.textContent = 'Đã copy';
+        setTimeout(() => {
+          copyBtn.textContent = prev;
+        }, 1200);
+      } catch {
+        window.prompt('Copy lệnh:', text);
+      }
+    }
+  });
+
+  renderStats();
+  renderCatanMode('classic');
+  renderCatanPreview('board');
+  renderFeaturedMods();
+  renderOtherMods();
 })();
