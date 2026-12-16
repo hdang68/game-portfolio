@@ -59,20 +59,9 @@
     if (!mode) return;
     catanModeDetail.innerHTML = `
       <h4>${mode.title}</h4>
-      <dl class="design-triad">
-        <div>
-          <dt>Vấn đề thiết kế</dt>
-          <dd>${mode.problem}</dd>
-        </div>
-        <div>
-          <dt>Cơ chế áp dụng</dt>
-          <dd>${mode.mechanism}</dd>
-        </div>
-        <div>
-          <dt>Đánh đổi &amp; Cân bằng</dt>
-          <dd>${mode.tradeoff}</dd>
-        </div>
-      </dl>
+      <ul class="design-points">
+        ${mode.points.map((p) => `<li>${p}</li>`).join('')}
+      </ul>
       <div class="rule-cards">
         ${mode.rules
           .map(
@@ -153,22 +142,13 @@
               </div>
             </div>
 
-            <dl class="design-triad compact">
-              ${mod.designRows
-                .map(
-                  (row) => `
-                    <div>
-                      <dt>${row.k}</dt>
-                      <dd>${row.v}</dd>
-                    </div>
-                  `
-                )
-                .join('')}
-            </dl>
+            <ul class="design-points compact">
+              ${mod.points.map((p) => `<li>${p}</li>`).join('')}
+            </ul>
 
             <div class="card-actions">
               <button type="button" class="btn btn-primary btn-sm" data-open-modal="featured" data-id="${mod.id}">
-                Chi tiết thiết kế &amp; kỹ thuật
+                Xem chi tiết
               </button>
               <a href="${mod.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
                 Mã nguồn ↗
@@ -238,7 +218,7 @@
               <p class="showcase-summary">${mod.summary}</p>
               <div class="card-actions">
                 <button type="button" class="btn btn-secondary btn-sm" data-open-modal="other" data-id="${mod.id}">
-                  Phân tích &amp; Ảnh tĩnh
+                  Xem thêm ảnh
                 </button>
                 <a href="${mod.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
                   Mã nguồn ↗
@@ -275,13 +255,13 @@
 
       <div class="modal-columns">
         <div class="modal-block">
-          <h3>Cơ chế trọng tâm &amp; Kiến trúc</h3>
+          <h3>Cơ chế chính &amp; Mã nguồn</h3>
           <ul class="bullet-list">
             ${item.modal.highlights.map((h) => `<li>${h}</li>`).join('')}
           </ul>
         </div>
         <div class="modal-block">
-          <h3>Ý đồ thiết kế &amp; Độ cân bằng</h3>
+          <h3>Cách cân bằng</h3>
           <ul class="bullet-list">
             ${item.modal.details.map((d) => `<li>${d}</li>`).join('')}
           </ul>
@@ -292,8 +272,8 @@
         shots.length
           ? `
             <div class="modal-gallery-head">
-              <h3>Ảnh chụp chi tiết</h3>
-              <span>Nhấn vào từng ảnh để phóng to</span>
+              <h3>Ảnh chụp trong game</h3>
+              <span>Bấm vào từng ảnh để xem lớn</span>
             </div>
             <div class="modal-gallery">
               ${shots

@@ -494,30 +494,42 @@ a {
   font-weight: 700;
 }
 
-.design-triad {
+.design-points {
   margin: 0;
+  padding: 0;
+  list-style: none;
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
-.design-triad > div {
-  padding: 10px 12px;
+.design-points li {
+  position: relative;
+  padding: 9px 12px 9px 22px;
   border-radius: var(--radius-sm);
   background: var(--surface-2);
   border: 1px solid var(--border);
-}
-
-.design-triad dt {
-  font-size: 0.77rem;
-  font-weight: 700;
-  color: var(--accent-hover);
-  margin-bottom: 3px;
-}
-
-.design-triad dd {
-  margin: 0;
   font-size: 0.87rem;
   color: var(--text-muted);
+}
+
+.design-points li::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 17px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.design-points.compact li {
+  padding: 8px 11px 8px 20px;
+}
+
+.design-points.compact li::before {
+  left: 9px;
+  top: 16px;
 }
 
 .rule-cards {
@@ -644,9 +656,6 @@ a {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
-.design-triad.compact > div {
-  padding: 9px 11px;
-}
 
 .card-actions {
   margin-top: auto;

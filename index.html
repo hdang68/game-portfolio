@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hải Đăng (Brynden) — Thiết kế Hệ thống Game</title>
+  <title>Hải Đăng — Game &amp; Mod Minecraft</title>
   <link
     rel="icon"
     type="image/svg+xml"
@@ -11,7 +11,7 @@
   />
   <meta
     name="description"
-    content="Portfolio thiết kế hệ thống gameplay, luật board game thời gian thực và mod cơ chế Minecraft 1.21.1 của Hải Đăng."
+    content="Portfolio cá nhân của Hải Đăng: bản web Catan Online nhiều người chơi và 6 mod Minecraft 1.21.1."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,12 +28,12 @@
         <span class="brand-mark" aria-hidden="true">HD</span>
         <span class="brand-text">
           <span class="brand-name">Hải Đăng</span>
-          <span class="brand-sub">Thiết kế Hệ thống Game</span>
+          <span class="brand-sub">Làm Game &amp; Mod Minecraft</span>
         </span>
       </a>
       <nav class="nav-links" aria-label="Điều hướng chính">
         <a href="#catan"><span class="nav-full">Catan Online</span><span class="nav-short">Catan</span></a>
-        <a href="#featured-mods"><span class="nav-full">Sinh tồn &amp; NPC</span><span class="nav-short">Mod chính</span></a>
+        <a href="#featured-mods"><span class="nav-full">Sinh tồn &amp; Dân làng</span><span class="nav-short">Mod chính</span></a>
         <a href="#other-mods"><span class="nav-full">Các mod khác</span><span class="nav-short">Khác</span></a>
         <a href="https://github.com/hdang68" target="_blank" rel="noopener noreferrer" class="nav-gh">GitHub ↗</a>
       </nav>
@@ -43,14 +43,12 @@
   <main id="top">
     <section class="hero">
       <div class="container hero-inner">
-        <h1>Thiết kế luật chơi, vòng lặp sinh tồn và hệ thống tương tác game.</h1>
+        <h1>Web Board Game &amp; Mod Gameplay Minecraft</h1>
         <p class="hero-lead">
-          Tập trung giải quyết bài toán gameplay từ góc độ cấu trúc luật và phản hồi người chơi:
-          chuyển thể board game nhiều biến thể lên web thời gian thực, cân bằng đánh đổi sinh tồn đa biến
-          và thiết kế kinh tế NPC chống lạm dụng.
+          Mình tự viết bản Catan chạy trên trình duyệt cho nhiều người vào chung phòng, kèm 6 mod Minecraft 1.21.1 chỉnh lại luật sinh tồn, dân làng, xe kéo và quái vật.
         </p>
         <div class="hero-actions">
-          <a href="#catan" class="btn btn-primary">Xem Case Study nổi bật</a>
+          <a href="#catan" class="btn btn-primary">Xem dự án</a>
           <a href="https://github.com/hdang68" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub @hdang68 ↗</a>
         </div>
       </div>
@@ -59,11 +57,11 @@
     <section id="catan" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-label">Dự án trọng tâm · Web thời gian thực</span>
-          <h2>Catan Online — Chuyển thể 3 bộ luật board game</h2>
+          <span class="section-label">Web Game · Nhiều người chơi</span>
+          <h2>Catan Online — 3 chế độ chơi chung hệ thống phòng</h2>
           <p class="section-desc">
-            Tách hoàn toàn bộ máy luật khỏi lớp giao diện SVG để máy chủ kiểm soát tính hợp lệ từng nước đi,
-            ẩn thông tin bài đối thủ và chia chung lõi kết nối phòng cho cả Classic, Seafarers lẫn Monopoly.
+            Viết bằng Node.js, Socket.IO và bàn cờ SVG. Mọi nước đi kiểm tra trên máy chủ để chống soi bài người khác;
+            hỗ trợ cả Classic, Seafarers và Monopoly.
           </p>
         </div>
 
@@ -73,9 +71,9 @@
               <div class="pill-row">
                 <span class="pill">Board Game</span>
                 <span class="pill">Nhiều người chơi</span>
-                <span class="pill">Luật máy chủ</span>
+                <span class="pill">Node.js &amp; SVG</span>
               </div>
-              <h3>Từ luật bàn giấy đến đồng bộ thời gian thực</h3>
+              <h3>Ba bộ luật tách riêng, dùng chung mã phòng 5 ký tự</h3>
             </div>
             <a
               href="https://github.com/hdang68/CantanByHdang"
@@ -93,11 +91,11 @@
                 <img
                   id="catanMainImg"
                   src="./assets/gifs/catan-demo.gif"
-                  alt="GIF gameplay Catan Online trên giao diện bàn cờ SVG"
+                  alt="GIF gameplay Catan Online trên bàn cờ SVG"
                   loading="eager"
                 />
                 <span class="media-badge" id="catanMediaBadge">GIF Thực tế</span>
-                <span class="zoom-hint">Nhấn để phóng to ↗</span>
+                <span class="zoom-hint">Bấm để phóng to ↗</span>
               </div>
               <p class="media-caption" id="catanCaption"></p>
               <div class="thumb-strip" id="catanThumbs" aria-label="Chuyển xem GIF và ảnh chụp Catan Online"></div>
@@ -127,11 +125,10 @@
     <section id="featured-mods" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="section-label">Hệ thống Minecraft 1.21.1</span>
-          <h2>Sinh tồn đa biến &amp; Kinh tế dân làng</h2>
+          <span class="section-label">Mod Minecraft 1.21.1</span>
+          <h2>Sinh tồn &amp; Dân làng</h2>
           <p class="section-desc">
-            Hai hệ thống đi sâu vào cân bằng đánh đổi trong quá trình chơi: giữ nhịp sinh tồn dài hạn thay vì thừa mứa tài nguyên,
-            và chặn vòng lặp ép giá giao dịch với NPC. Chi tiết kỹ thuật được gom gọn trong hộp phân tích.
+            Hai mod tự làm kỹ hơn về vòng lặp sinh tồn ngoài tự nhiên và cách dân làng giao dịch, nói chuyện, bảo vệ làng.
           </p>
         </div>
         <div id="featuredModsGrid" class="featured-grid"></div>
@@ -141,10 +138,10 @@
     <section id="other-mods" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-label">Các hệ thống mở rộng khác</span>
-          <h2>AI sinh thái, phương tiện vật lý &amp; thử thách ban đêm</h2>
+          <span class="section-label">Các mod mở rộng khác</span>
+          <h2>Sinh vật, xe chiến đấu &amp; Trăng máu</h2>
           <p class="section-desc">
-            Bốn mod tập trung vào từng cơ chế cụ thể: hành vi săn mồi đa phần thân, xe kéo đồng bộ vật lý, thú cưỡi không chiến và sự kiện trăng máu phá vỡ công trình trú ẩn.
+            Bốn mod gọn hơn làm riêng cho từng phần: quái vật đầm lầy, xe ngựa bắn pháo, thú cưỡi bay và đêm trăng máu.
           </p>
         </div>
         <div id="otherModsGrid" class="showcase-grid"></div>
@@ -154,9 +151,9 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Hải Đăng (Brynden) — Lưu trữ mã nguồn các dự án game &amp; mod Minecraft.</p>
+      <p>Hải Đăng (Brynden) — Mã nguồn các dự án tại github.com/hdang68.</p>
       <div class="footer-links">
-        <a href="https://github.com/hdang68" target="_blank" rel="noopener noreferrer">GitHub: @hdang68 ↗</a>
+        <a href="https://github.com/hdang68" target="_blank" rel="noopener noreferrer">GitHub @hdang68 ↗</a>
         <a href="#top">Lên đầu trang ↑</a>
       </div>
     </div>

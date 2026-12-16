@@ -4,89 +4,86 @@ window.PORTFOLIO_DATA = {
       {
         src: './assets/gifs/catan-demo.gif',
         thumb: './assets/screenshots/catan-board.png',
-        label: 'GIF Gameplay',
+        label: 'Xem GIF',
         badge: 'GIF Thực tế',
         isGif: true,
-        caption: 'Tạo phòng, đặt khu định cư khởi đầu, tung xúc xắc, nhận thẻ tài nguyên bay về tay và phóng to thu nhỏ bàn cờ SVG.'
+        caption: 'Vào phòng, đặt nhà ban đầu, tung xúc xắc, nhận thẻ tài nguyên và kéo thả bàn cờ SVG.'
       },
       {
         src: './assets/screenshots/catan-board.png',
         thumb: './assets/screenshots/catan-board.png',
         label: 'Bàn cờ Classic',
         badge: 'Ảnh chụp',
-        caption: 'Bàn cờ lục giác dựng bằng SVG thuần với đỉnh xây dựng hợp lệ, khay công trình, lịch sử nước đi và thanh giao dịch trực quan.'
+        caption: 'Bàn cờ lục giác vẽ bằng SVG, hiện sẵn các điểm đặt nhà hợp lệ, lịch sử lượt đi và khung đổi bài.'
       },
       {
         src: './assets/screenshots/catan-lobby.png',
         thumb: './assets/screenshots/catan-lobby.png',
         label: 'Sảnh chờ',
         badge: 'Ảnh chụp',
-        caption: 'Sảnh lập phòng dùng chung mã phòng 5 ký tự, cho phép chủ phòng tùy biến chế độ chơi và ngưỡng điểm thắng trước khi bắt đầu.'
+        caption: 'Màn hình lập phòng chung mã 5 ký tự, cho chọn chế độ chơi và mức điểm thắng trước khi bắt đầu.'
       },
       {
         src: './assets/screenshots/catan-monopoly.png',
         thumb: './assets/screenshots/catan-monopoly.png',
         label: 'Chế độ Tỷ phú',
         badge: 'Ảnh chụp',
-        caption: 'Bản đồ Monopoly tách riêng bộ máy luật: di chuyển 2 xúc xắc, đấu giá ô đất, thu tiền thuê và cân đối tiền mặt khi thế chấp.'
+        caption: 'Bàn Monopoly dùng chung phòng chờ nhưng tách riêng luật tung đôi, đấu giá đất, xây nhà và thế chấp.'
       }
     ],
     modes: {
       classic: {
-        title: 'Classic — Cân bằng khan hiếm & Áp lực 7 lá',
-        problem:
-          'Board game kinh điển dễ rơi vào bế tắc nếu người chơi ôm chặt tài nguyên chờ xây Thành phố, hoặc bị mất lợi thế ngay từ bước đặt 2 khu định cư đầu tiên.',
-        mechanism:
-          'Áp dụng quy tắc đảo chiều lượt đặt khởi đầu (1-2-3-4 rồi 4-3-2-1), quy định khoảng cách 2 cạnh không cho xây sát nhà, ép xả nửa bài khi đổ số 7 nếu giữ trên 7 lá và kích hoạt Tên cướp chặn ô đất sinh lời cao nhất.',
-        tradeoff:
-          'Tích trữ nhiều bài giúp xây công trình lớn nhưng đối diện rủi ro mất một nửa khi ai đó đổ 7; dồn đường dài lấy thưởng 2 điểm Con đường dài nhất (tính bằng tìm kiếm đồ thị DFS có xét điểm cắt khi đối thủ xây nhà chen giữa) dễ hụt tài nguyên nâng cấp Thành phố.',
+        title: 'Classic — Lượt đi, giới hạn 7 lá & Cạnh tranh đường dài',
+        points: [
+          'Hai lượt đặt nhà đầu đi theo thứ tự 1-2-3-4 rồi 4-3-2-1 để người cuối vẫn chọn được hai ô tài nguyên tốt liên tiếp.',
+          'Không được xây nhà sát nhà khác trong phạm vi 1 cạnh; giữ quá 7 lá khi có người đổ ra số 7 phải bỏ nửa số bài để tránh tích trữ quá nhiều.',
+          'Đường dài nhất (từ 5 cạnh trở lên) tự tính bằng duyệt đồ thị (DFS) và bị cắt đôi nếu đối thủ xây nhà chèn giữa tuyến đường.'
+        ],
         rules: [
-          { label: 'Chặn đầu cơ bài', desc: 'Quá 7 lá khi gặp Tên cướp bắt buộc bỏ tròn xuống một nửa, giữ nhịp tiêu dùng tài nguyên liên tục.' },
-          { label: 'Cảng 3:1 và 2:1', desc: 'Mở lối thoát cho ô đất lệch tài nguyên bằng đánh đổi vị trí ven biển thay vì mở rộng vào trung tâm.' },
-          { label: 'Thưởng đường & quân', desc: 'Tạo hai mũi tranh chấp điểm ẩn (tối thiểu 5 đường liên tiếp / 3 thẻ Hiệp sĩ) để lật kèo cuối trận.' }
+          { label: 'Số 7 & Tên cướp', desc: 'Chặn không cho một ô đất sinh tài nguyên và rút ngẫu nhiên 1 lá bài từ chủ nhà đứng cạnh.' },
+          { label: 'Cảng 3:1 và 2:1', desc: 'Cho đổi tài nguyên ngay cả khi nhà xuất phát bị thiếu gỗ, gạch hoặc lúa.' },
+          { label: 'Thưởng cuối trận', desc: 'Có hai mũi tranh 2 điểm (Đường dài nhất, Quân mạnh nhất) để người đi sau vẫn lật kèo được.' }
         ]
       },
       seafarers: {
-        title: 'Seafarers — Mở rộng biển đảo & Đường thủy đóng',
-        problem:
-          'Bản đồ lục địa đơn khiến vị trí xuất phát ban đầu quyết định gần như toàn bộ hướng phát triển và làm thừa Gỗ + Cừu ở giữa trận.',
-        mechanism:
-          'Bổ sung ô Biển, mỏ Vàng cho phép chọn bất kỳ tài nguyên nào khi ra số, cơ chế đóng Tàu thủy (tốn Gỗ + Cừu) nối các hòn đảo và quy định tách biệt mạng Đường bộ với tuyến Tàu thủy trừ khi gặp cảng/khu định cư ven bờ.',
-        tradeoff:
-          'Mở đường biển sớm tốn nhịp phát triển nội địa để đổi lấy quyền chiếm mỏ Vàng trước đối thủ; Cướp biển chặn chuyển tàu trên biển giống như Tên cướp trên đất liền và rút 1 lá của chủ tàu đứng cạnh.',
+        title: 'Seafarers — Vượt biển mở rộng, Mỏ Vàng & Tàu thủy',
+        points: [
+          'Mở rộng bản đồ thành nhiều hòn đảo ngăn bởi ô Biển; thêm mỏ Vàng cho người chơi tự chọn 1 tài nguyên bất kỳ khi trúng số.',
+          'Dùng Gỗ + Cừu đóng Tàu thủy bắc qua đảo mới; con tàu ở cuối tuyến chưa bị khóa bởi nhà được nhấc dời sang chỗ khác.',
+          'Cấm nối thẳng Đường bộ sang Tàu thủy nếu ở giữa không có Cảng hoặc khu định cư ven bờ; có thêm Cướp biển chặn đóng tàu.'
+        ],
         rules: [
-          { label: 'Mỏ Vàng tự chọn', desc: 'Tạo mục tiêu tranh chấp giá trị cao ngoài đảo xa thay cho các ô tài nguyên cố định gần tâm.' },
-          { label: 'Di dời tuyến tàu mở', desc: 'Cho phép dời tàu cuối tuyến chưa bị khóa bởi nhà ở hai đầu, giảm rủi ro cụt đường khi thám hiểm.' },
-          { label: 'Ngăn nối thẳng bộ–thủy', desc: 'Kiểm tra ranh giới chuyển tiếp tại giao điểm ven bờ để giữ đúng giá trị chiến thuật của khu định cư bờ biển.' }
+          { label: 'Tiêu thụ Gỗ & Cừu', desc: 'Tạo chỗ xài cho Gỗ và Cừu, vốn rất dễ bị dư thừa vào giữa trận ở bản Classic.' },
+          { label: 'Đảo Vàng xa bờ', desc: 'Ép người chơi chọn giữa xây chắc ở đảo gốc hay tốn lượt đóng tàu ra đảo giữa.' },
+          { label: 'Tách mạng bộ – thủy', desc: 'Thuật toán kiểm tra kỹ giao điểm bờ biển để không gộp nhầm độ dài đường bộ với tàu thủy.' }
         ]
       },
       monopoly: {
-        title: 'Monopoly — Tái cấu trúc kinh tế đấu giá & thế chấp',
-        problem:
-          'Nếu chỉ giữ bước đi theo xúc xắc, nhịp ván đấu dễ trở thành cuộc chạy đua may rủi mà người đi sau không còn cơ hội thương lượng.',
-        mechanism:
-          'Tích hợp hai màn chơi cùng một hạ tầng phòng: tung xúc xắc có phạt vào Tù nếu đổ trùng 3 lần liên tiếp, bắt buộc đấu giá công khai khi người dẫm ô đất từ chối mua, cùng hệ thống xây Nhà / Khách sạn đồng đều theo nhóm màu.',
-        tradeoff:
-          'Mua hết đất sớm dễ cạn tiền mặt để trả tiền thuê hoặc chịu lỗ 10% lãi suất chuộc khi buộc phải thế chấp; trong khi giữ tiền mặt lại nhường quyền sở hữu lô màu chiến lược qua phiên đấu giá.',
+        title: 'Monopoly — Đấu giá công khai, Nhà đồng màu & Thế chấp',
+        points: [
+          'Dùng chung sảnh chờ 5 ký tự nhưng chạy luật riêng: tung 2 xúc xắc và bị đưa vào Tù nếu đổ ra số đôi 3 lần liên tiếp.',
+          'Khi dẫm lên ô đất trống mà không mua, trò chơi tự mở đấu giá cho cả bàn thay vì bỏ qua ô đó.',
+          'Phải rải đều Nhà giữa các ô cùng nhóm màu trước khi lên Khách sạn; đất thế chấp tạm ngưng thu tiền thuê và mất 10% lãi lúc chuộc.'
+        ],
         rules: [
-          { label: 'Đấu giá bắt buộc', desc: 'Mọi ô đất bị bỏ qua đều mở đấu giá công khai, giữ dòng tiền lưu thông ngay cả khi xúc xắc rơi ô xấu.' },
-          { label: 'Xây dựng đồng đều', desc: 'Bắt buộc rải đều số lượng nhà giữa các ô cùng màu trước khi nâng cấp lên Khách sạn.' },
-          { label: 'Thế chấp & phá sản', desc: 'Đất đang thế chấp ngừng thu tiền thuê, buộc người chơi tính toán thanh khoản qua từng lượt.' }
+          { label: 'Đấu giá bắt buộc', desc: 'Giữ dòng tiền và đất lưu thông ngay cả khi người tung xúc xắc rơi vào ô không muốn mua.' },
+          { label: 'Áp lực tiền mặt', desc: 'Mua đất ồ ạt dễ cạn tiền mặt để trả tiền thuê, buộc phải thế chấp đúng lúc.' },
+          { label: 'Thanh lý phá sản', desc: 'Tự động bán nhà giá nửa gốc và bàn giao tài sản nếu người chơi không đủ tiền trả nợ.' }
         ]
       }
     },
     architecture: [
       {
-        title: 'Quyền quyết định ở máy chủ',
-        detail: 'Mọi hành động tung xúc xắc, kiểm tra vị trí đặt nhà, tính Đường dài nhất và đổi bài qua cảng đều do lớp luật máy chủ (src/game/*, src/monopoly/*) kiểm tra trước khi phát trạng thái mới qua Socket.IO.'
+        title: 'Xử lý luật trên máy chủ',
+        detail: 'Tung xúc xắc, kiểm tra chỗ xây nhà, tính đường dài hay đổi bài cảng đều do phần luật máy chủ (src/game/*, src/monopoly/*) kiểm tra trước khi phát cho mọi màn hình.'
       },
       {
-        title: 'Ẩn thông tin nhạy cảm (Zero-Leak)',
-        detail: 'Trước khi gửi JSON trạng thái xuống từng trình duyệt, hàm getPlayerView() lọc bỏ tay bài tài nguyên và thẻ phát triển úp của đối thủ, chỉ giữ lại tổng số lá công khai để chống soi qua công cụ nhà phát triển.'
+        title: 'Không lộ bài đối thủ',
+        detail: 'Trước khi gửi dữ liệu xuống từng trình duyệt qua Socket.IO, hàm getPlayerView() cắt bỏ toàn bộ tên lá bài trên tay người khác, chỉ giữ tổng số lá công khai.'
       },
       {
-        title: 'Kiểm thử luật tự động',
-        detail: '67 ca kiểm thử chạy bằng node:test xác nhận toàn bộ biên luật khó: cắt đứt Đường dài nhất bằng nhà đối thủ, di dời tàu thủy hợp lệ ở Seafarers, bỏ nửa bài khi ra số 7 và thanh khoản thế chấp Monopoly.'
+        title: '67 ca kiểm thử luật',
+        detail: 'Chạy bằng node:test cho các tình huống dễ lỗi như cắt đường dài nhất khi bị đối thủ chen giữa, dời tàu Seafarers và thế chấp Monopoly.'
       }
     ]
   },
@@ -96,63 +93,54 @@ window.PORTFOLIO_DATA = {
       id: 'survivalextend',
       name: 'SurvivalExtend',
       icon: './assets/icons/survivalextend.png',
-      tagline: 'Hệ thống sinh tồn đa biến cho Minecraft 1.21.1',
-      tags: ['Sinh tồn', 'Cân bằng hệ thống', 'Minecraft 1.21.1'],
+      tagline: '4 mùa, thân nhiệt, độ khát, mất ngủ & dinh dưỡng',
+      tags: ['Sinh tồn', 'Minecraft 1.21.1'],
       repoUrl: 'https://github.com/hdang68/SurvivalExtend',
       defaultMedia: {
         src: './assets/gifs/survivalextend-demo.gif',
         label: 'Xem GIF',
         badge: 'GIF Gameplay',
-        caption: 'Chu kỳ 4 mùa chuyển lá & tuyết rơi, thanh HUD nhiệt độ – độ khát – dinh dưỡng, và bàn ăn 3D đặt đĩa thức ăn.'
+        caption: 'Chuyển mùa thu sang mùa đông tuyết rơi, thanh HUD thân nhiệt – độ khát và dọn thức ăn ra đĩa 3D.'
       },
       screenshots: [
         {
           src: './assets/screenshots/survival-seasons-autumn.png',
           label: 'Mùa thu',
-          caption: 'Hệ 4 mùa tác động thẳng vào tốc độ sinh trưởng cây trồng và màu tán lá theo từng giai đoạn trong năm.'
+          caption: 'Màu lá và tốc độ lớn của cây trồng đổi theo từng mùa trong năm.'
         },
         {
           src: './assets/screenshots/survival-winter-freeze.png',
           label: 'Mùa đông',
-          caption: 'Không khí lạnh dần khiến người chơi buộc phải giữ ấm bằng lửa, quần áo phù hợp hoặc bộ điều hòa khí hậu cục bộ.'
+          caption: 'Trời lạnh dần xuống buộc phải đứng gần lửa, mặc giáp ấm hoặc đặt máy điều hòa nhiệt.'
         },
         {
           src: './assets/screenshots/survival-nutrition-hud.png',
           label: 'HUD & Nước',
-          caption: 'Cụm chỉ số sinh tồn bổ sung thân nhiệt, độ khát (phân biệt nước bẩn/sạch) và biểu tượng mặt trời cảnh báo nhiệt.'
+          caption: 'Thêm thanh độ khát (phân biệt nước bẩn/nước sạch) và biểu tượng mặt trời báo nóng lạnh.'
         },
         {
           src: './assets/screenshots/survival-table-food.png',
           label: 'Bàn ăn 3D',
-          caption: 'Dọn thức ăn lên đĩa theo cơ chế bữa ăn đa dạng: lặp mãi một món khiến chỉ số dinh dưỡng và hồi phục giảm mạnh.'
+          caption: 'Bày thức ăn lên đĩa để giữ đa dạng dinh dưỡng, tránh ăn lặp mãi một món bị giảm hồi đói.'
         }
       ],
-      designRows: [
-        {
-          k: 'Vấn đề',
-          v: 'Sinh tồn vanilla nhanh mất áp lực vì người chơi chỉ ăn đúng 1 món thịt nướng suốt cả game, thời tiết không ảnh hưởng tới trồng trọt hay trang bị.'
-        },
-        {
-          k: 'Cơ chế',
-          v: 'Liên kết 4 biến số sinh tồn: chu kỳ 4 mùa quyết định năng suất mùa vụ; nước uống tách 3 cấp độ sạch/nhiễm bẩn; mất ngủ chia 4 tầng debuff theo thời gian thức trắng; và bàn ăn phân tích đa dạng nhóm chất.'
-        },
-        {
-          k: 'Đánh đổi',
-          v: 'Giáp sắt hoặc Netherite giữ ấm mùa đông tốt nhưng làm thân nhiệt tăng vọt khi đi sa mạc hoặc mùa hè; nhai lặp 1 loại thức ăn giảm dần hiệu quả hồi phục, buộc người chơi đa dạng nguyên liệu theo mùa.'
-        }
+      points: [
+        'Cây trồng chỉ lớn bình thường vào đúng mùa; lá cây, tuyết rơi và nhiệt độ ngoài trời chuyển dần suốt 4 mùa.',
+        'Nước uống chia mức sạch – bẩn dễ gây khát; thức đêm không ngủ liên tiếp bị 4 tầng phạt tốc độ đào và tầm nhìn.',
+        'Giáp nặng giữ ấm tốt lúc trời tuyết nhưng khiến thân nhiệt tăng nhanh khi đi sa mạc; ăn mãi 1 loại thịt làm giảm độ hồi no.'
       ],
       modal: {
-        subtitle: 'Thiết kế cân bằng đa biến & Kiến trúc mô-đun (Minecraft 1.21.1 Fabric)',
+        subtitle: 'Mod Minecraft 1.21.1 (Fabric)',
         highlights: [
-          'Chu kỳ mùa (SeasonManager) không chỉ đổi màu lá mà còn khóa hoặc làm chậm tăng trưởng cây trồng trái mùa.',
-          'Thân nhiệt & Bộ điều khiển khí hậu (ClimateControllerBlock) tạo vùng ổn định nhiệt nhân tạo trong căn cứ nhưng tiêu tốn nhiên liệu vận hành.',
-          'Chất lượng nước (WaterQualityHelper) chia nước lấy từ sông/hồ, nước lọc thô và nước đun sôi/tinh khiết với tỷ lệ gây ngộ độc khát khác nhau.',
-          'Hệ thống Dinh dưỡng (FoodNutritionManager & NutritionComponentImpl) lưu lịch sử bữa ăn gần đây, phạt giảm độ hồi đói nếu ăn đơn điệu và thưởng hiệu ứng khi đủ nhóm chất trên đĩa ăn 3D (Plate).'
+          'SeasonManager: đổi màu tán lá và làm chậm hoặc khóa sinh trưởng cây trái mùa.',
+          'ClimateControllerBlock: khối điều hòa tạo vùng ổn định nhiệt trong nhà, tốn nhiên liệu để chạy.',
+          'WaterQualityHelper: phân biệt nước sông bẩn, nước lọc thô và nước sạch đun sôi.',
+          'FoodNutritionManager & NutritionComponentImpl: nhớ lịch sử các món vừa ăn gần đây và thưởng khi ăn đủ nhóm chất trên đĩa 3D (Plate).'
         ],
         details: [
-          'Giấc ngủ & Mất ngủ 4 tầng (InsomniaManager): Càng thức lâu không ngủ hoặc bỏ qua nhịp nghỉ đêm, nhân vật càng nhận mức suy giảm tốc độ đào, tầm nhìn và khả năng chiến đấu theo từng nấc thay vì chỉ đợi Phantom xuất hiện.',
-          'Cân bằng trang bị giữa giáp & khí hậu: Buộc người chơi chuẩn bị bộ đồ dự phòng cho từng vùng sinh thái thay vì mặc cố định một bộ giáp mạnh nhất cho mọi chuyến đi.',
-          'Giảm nhiễu giao diện: Cụm HUD thân nhiệt – độ khát – chỉ báo mùa đặt gọn trên hotbar và tự hòa vào nền khi chỉ số ở vùng an toàn.'
+          'InsomniaManager chia 4 mức thiếu ngủ tăng dần thay vì chỉ đợi Phantom xuất hiện.',
+          'Buộc mang theo quần áo/nước dự phòng khi đi qua các vùng nóng lạnh khác nhau thay vì mặc 1 bộ giáp từ đầu đến cuối.',
+          'HUD nhiệt độ và độ khát gọn nhẹ ngay trên thanh công cụ.'
         ]
       }
     },
@@ -160,62 +148,53 @@ window.PORTFOLIO_DATA = {
       id: 'villagermod',
       name: 'VillagerVjp',
       icon: './assets/icons/villagermod.png',
-      tagline: 'Kinh tế uy tín -100..+100, AI Hiệp sĩ & Thoại ngữ cảnh',
-      tags: ['Kinh tế NPC', 'Hành vi AI', 'Minecraft 1.21.1'],
+      tagline: 'Uy tín -100..+100, dân làng Hiệp sĩ & bình thuốc lớn',
+      tags: ['Dân làng & AI', 'Minecraft 1.21.1'],
       repoUrl: 'https://github.com/hdang68/VillagerVjp',
       defaultMedia: {
         src: './assets/gifs/villagermod-demo.gif',
         label: 'Xem GIF',
         badge: 'GIF Gameplay',
-        caption: 'Hiệp sĩ tuần tra làng, thoại nổi theo ngữ cảnh của dân làng, thanh đo thiện cảm khi giao dịch và bình thuốc dung tích lớn.'
+        caption: 'Hiệp sĩ cưỡi ngựa đánh quái, thoại nổi của dân làng, thanh đo uy tín khi giao dịch và bình thuốc lớn.'
       },
       screenshots: [
         {
           src: './assets/screenshots/villager-knight-village.png',
           label: 'Hiệp sĩ tuần tra',
-          caption: 'Dân làng đạt điều kiện có thể chuyển nghề Hiệp sĩ cầm thương bảo vệ làng, thậm chí cưỡi ngựa đánh chặn quái ban đêm.'
+          caption: 'Dân làng đổi nghề thành Hiệp sĩ cầm thương đánh quái, có thể cưỡi ngựa bảo vệ làng.'
         },
         {
           src: './assets/screenshots/villager-dialogue.png',
           label: 'Thoại ngữ cảnh',
-          caption: 'Hệ thoại nổi theo 3 trục: Tình huống thực tế (gặp quái/trời mưa/giao dịch) × Thiện cảm × Tính cách riêng của từng dân làng.'
+          caption: 'Câu thoại nổi thay đổi theo hoàn cảnh (đang gặp quái, trời mưa, chào hỏi) và độ thân quen.'
         },
         {
           src: './assets/screenshots/villager-trade-affinity.png',
           label: 'Thang uy tín',
-          caption: 'Màn hình giao dịch hiển thị trực quan mức độ uy tín từ -100 đến +100 để người chơi biết lý do giá bị tăng hay giảm.'
+          caption: 'Khung trao đổi hiện rõ điểm uy tín từ -100 đến +100 để biết vì sao món hàng đang giảm hay tăng giá.'
         },
         {
           src: './assets/screenshots/villager-flasks.png',
           label: 'Bình pha chế',
-          caption: 'Bình thuốc cỡ lớn và máy pha trộn cho phép kéo dài thời gian hiệu ứng buff nhưng phải chấp nhận đánh đổi sức mạnh tức thời.'
+          caption: 'Bình thuốc cỡ lớn đựng nhiều ngụm, pha kéo dài thời gian nhưng giảm đi 1 cấp sức mạnh thuốc.'
         }
       ],
-      designRows: [
-        {
-          k: 'Vấn đề',
-          v: 'Trong Minecraft gốc, người chơi dễ lợi dụng vòng lặp biến dân làng thành zombie rồi chữa trị nhiều lần để ép mọi giao dịch xuống giá sàn 1 ngọc lục bảo.'
-        },
-        {
-          k: 'Cơ chế',
-          v: 'Xây thang uy tín từ -100 đến +100 gắn với hành vi bảo vệ làng, giao dịch công bằng và tặng quà; đồng thời mở rộng nghề Hiệp sĩ chiến đấu và hệ thoại phản ứng tự động theo tình huống.'
-        },
-        {
-          k: 'Đánh đổi',
-          v: 'Chặn đứng việc cày uy tín vô hạn bằng khóa trần chiết khấu ở ngưỡng +50 để giữ giá trị kinh tế cuối game; máy pha trộn thuốc đổi thời lượng kéo dài và nhiều lần uống lấy việc hạ 1 cấp hiệu ứng tức thời.'
-        }
+      points: [
+        'Điểm uy tín từ -100 đến +100 thay đổi theo việc bảo vệ làng hay đánh dân làng; khóa mức giảm giá tối đa ở +50 để chặn mẹo biến zombie rồi chữa liên tục ép mọi món về 1 emerald.',
+        'Dân làng có câu thoại ngắn bật lên theo hoàn cảnh (gặp quái hét đóng cửa, thân quen thì chào) và có nghề Hiệp sĩ cầm thương tuần tra.',
+        'Bình thuốc lớn uống được nhiều lần, máy pha trộn kéo dài thời gian hiệu ứng nhưng phải chịu giảm 1 cấp lực thuốc.'
       ],
       modal: {
-        subtitle: 'Cân bằng kinh tế chống lạm dụng & Hành vi NPC (Minecraft 1.21.1)',
+        subtitle: 'Mod Minecraft 1.21.1 (Fabric)',
         highlights: [
-          'Quản lý uy tín (AffinityManager): Theo dõi điểm thiện cảm trong dải -100..+100 nhưng khóa trần hiệu lực giảm giá ở +50 để tránh phá vỡ vòng lặp kiếm tài nguyên.',
-          'Hệ thoại 3 chiều (DialogueManager): Chọn lời thoại theo Tình huống (hoảng loạn trốn quái, chào hỏi thân mật, phản ứng giá cao) × Mức thiện cảm × Tính cách sinh ngẫu nhiên.',
-          'Nghề Hiệp sĩ (villagermod:knight) dùng Thương (villagervjp:lance) và tự động phối hợp phòng ngự khi làng bị tấn công thay vì chỉ trông chờ vào Iron Golem.',
-          'Bình thuốc lớn & Máy pha chế (PotionMixer & villagervjp:large_flask): Ép người chơi chọn giữa buff bùng nổ ngắn hạn hay dự trữ bền bỉ cho chuyến thám hiểm dài.'
+          'AffinityManager: lưu điểm thiện cảm -100..+100, khóa trần chiết khấu ở +50 để giữ giá trị tài nguyên.',
+          'DialogueManager: chọn lời thoại dựa theo Tình huống × Thiện cảm × Tính cách từng dân làng.',
+          'Nghề Hiệp sĩ (villagermod:knight) cầm Thương (villagervjp:lance) tham chiến bảo vệ làng cùng Iron Golem.',
+          'PotionMixer & villagervjp:large_flask: đánh đổi sức mạnh tức thời lấy thời gian kéo dài cho chuyến đi xa.'
         ],
         details: [
-          'Chống ép giá (Anti-Exploit): Khắc phục lỗ hổng farm chữa trị lặp lại khiến nghề nghiệp dân làng mất hoàn toàn chi phí cơ hội.',
-          'Phản hồi trạng thái tức thì: Dân làng khi gặp nguy hiểm phát thoại cảnh báo đóng cửa và tìm chỗ nấp, tạo cảm giác ngôi làng thực sự phản ứng với người chơi.'
+          'Ngăn được mẹo farm giá rẻ quen thuộc của Minecraft gốc mà vẫn thưởng cho người chơi hay chăm làng.',
+          'Dân làng chạy trốn phát cảnh báo rõ khi quái tấn công, dễ quan sát hơn lúc chơi.'
         ]
       }
     }
@@ -226,32 +205,32 @@ window.PORTFOLIO_DATA = {
       id: 'birdy',
       name: 'Birdy',
       icon: './assets/icons/birdy.png',
-      tag: 'Sinh thái AI',
+      tag: 'Sinh vật & AI',
       gif: './assets/gifs/birdy-demo.gif',
       repoUrl: 'https://github.com/hdang68/Birdy',
       summary:
-        'Làm hệ sinh thái đầm lầy và thảo nguyên nguy hiểm có chủ đích: Cá sấu chia khung va chạm 2 phần thân để đớp và kéo trốn dưới nước, kèm chim săn mồi và đất canh tác giàu dinh dưỡng.',
+        'Thêm cá sấu 2 phần thân dưới đầm lầy biết đớp rồi lôi xuống nước, kèm đại bàng bay lượn, gia súc hoang dã và khối đất trồng cây màu mỡ.',
       screenshots: [
         {
           src: './assets/screenshots/birdy-crocodile-swamp.png',
           label: 'Cá sấu đầm lầy',
-          caption: 'Cá sấu kích thước lớn tuần tra vùng ngập nước với vùng đòn đánh tách biệt giữa phần đầu và thân đuôi.'
+          caption: 'Cá sấu bơi dưới nước đầm lầy với khung va chạm tách riêng giữa phần đầu và thân đuôi.'
         },
         {
           src: './assets/screenshots/birdy-custom-cattle.png',
           label: 'Bầy đàn & Đất tốt',
-          caption: 'Các loài gia súc hoang dã và khối đất màu mỡ (RichFarmlandBlock) liên kết chuỗi thức ăn tự nhiên trong quần xã.'
+          caption: 'Các loài bò, thú hoang dã và khối đất màu mỡ (RichFarmlandBlock).'
         }
       ],
       modal: {
-        subtitle: 'AI sinh thái & Đa phần thân thực thể (Minecraft 1.21.1)',
+        subtitle: 'Mod Minecraft 1.21.1',
         highlights: [
-          'Gói đồng bộ thoát hiểm Cá sấu (CrocodileEscapePayload) giúp xử lý tình huống giằng co hoặc thoát khỏi cú đớp dưới nước mượt giữa client và server.',
-          'Thực thể đa phần thân đòi hỏi người chơi chọn góc tiếp cận thay vì đứng yên chém thẳng vào hộp va chạm vuông như mob truyền thống.',
-          'Đất canh tác màu mỡ (RichFarmlandBlock) khuyến khích định cư gần hệ sinh thái sông nước có rủi ro cao thay vì chỉ tìm vùng đồng bằng an toàn.'
+          'CrocodileEscapePayload: đồng bộ lúc người chơi vùng vẫy thoát khỏi cú ngoạm của cá sấu giữa client và server.',
+          'Cá sấu có hộp va chạm 2 phần thân riêng thay vì 1 khối vuông như quái thường.',
+          'RichFarmlandBlock khuyến khích trồng trọt gần khu vực đầm lầy nguy hiểm.'
         ],
         details: [
-          'Bổ sung đại bàng và động vật bản địa lấp đầy tầng không gian trên mặt nước và vùng đầm lầy vốn khá trống trải ở bản gốc.'
+          'Làm vùng sông nước và đầm lầy bớt trống trải nhờ thêm chim đại bàng và sinh vật ăn thịt dưới nước.'
         ]
       }
     },
@@ -259,32 +238,32 @@ window.PORTFOLIO_DATA = {
       id: 'ready4war',
       name: 'Ready4War',
       icon: './assets/icons/ready4war.png',
-      tag: 'Vật lý & Phương tiện',
+      tag: 'Xe kéo & Pháo',
       gif: './assets/gifs/ready4war-demo.gif',
       repoUrl: 'https://github.com/hdang68/Ready4War',
       summary:
-        'Thiết kế phương tiện hậu cần và công thành đa chỗ ngồi: xe ngựa đôi đồng bộ kéo–đẩy cùng tàu buồm trang bị đại bác đánh tầm xa có tính độ giật và trọng lượng.',
+        'Thêm xe ngựa kéo đôi chạy theo chuyển động hai con ngựa, thuyền buồm vượt biển và bệ pháo bắn đạn riêng (cannon_ball) để công thành.',
       screenshots: [
         {
           src: './assets/screenshots/ready4war-carriage-horses.png',
           label: 'Xe ngựa & Pháo',
-          caption: 'Cỗ xe ngựa kéo đôi đứng cạnh bệ pháo công thành và vật cản gỗ phòng ngự trước cổng thành.'
+          caption: 'Xe ngựa kéo đôi đặt cạnh bệ pháo công thành và hàng rào chông gỗ.'
         },
         {
           src: './assets/screenshots/ready4war-sailboat.png',
-          label: 'Thuyền buồm chiến',
-          caption: 'Tàu buồm vượt biển có khả năng chuyển chở hàng và giữ ổn định độ nổi trên mặt nước.'
+          label: 'Thuyền buồm',
+          caption: 'Thuyền buồm chở được nhiều người và giữ độ nổi ổn định trên biển.'
         }
       ],
       modal: {
-        subtitle: 'Xe kéo khớp đôi & Tương thích vật lý khối (Minecraft 1.21.1)',
+        subtitle: 'Mod Minecraft 1.21.1',
         highlights: [
-          'Thuật toán khớp nối xe ngựa (CarriagePhysics): Mô phỏng hướng quay càng xe theo vị trí hai con ngựa kéo để giữ cảm giác lái đầm thay vì xoay tâm cứng.',
-          'Tương thích Valkyrien Skies (ValkyrienSkiesCompat): Cho phép hệ vũ khí công thành và phương tiện phối hợp được trên các khối kiến trúc di động.',
-          'Pháo công thành dùng đạn riêng (cannon_ball) tạo nhịp nạp – ngắm – khai hỏa chậm nhưng uy lực, đối trọng với cung tên bắn nhanh.'
+          'CarriagePhysics: tính hướng rẽ của càng xe bám theo hai con ngựa kéo phía trước.',
+          'ValkyrienSkiesCompat: hỗ trợ đặt và bắn pháo trên các công trình khối di động của Valkyrien Skies.',
+          'Bệ pháo dùng đạn cannon_ball có tốc độ nạp chậm nhưng sát thương cao.'
         ],
         details: [
-          'Giải bài toán vận chuyển khối lượng lớn qua địa hình dài và phá công trình phòng thủ trong chế độ chơi nhiều người.'
+          'Phục vụ chở đồ đường dài và phá công trình phòng ngự khi chơi chung nhiều người.'
         ]
       }
     },
@@ -296,28 +275,28 @@ window.PORTFOLIO_DATA = {
       gif: './assets/gifs/guardian-demo.gif',
       repoUrl: 'https://github.com/hdang68/GuardianOfTheWorld',
       summary:
-        'Bổ sung quái thú giữ nhịp khám phá cao cấp: Griffin bay lượn tiêu tốn thể lực khi bổ nhào, trùm Nhân mã giao chiến tầm trung và Người sói chỉ kích hoạt toàn sức mạnh vào đêm trăng tròn.',
+        'Thêm thú cưỡi Griffin bay có thanh thể lực (tránh bay mãi không nghỉ), boss Nhân mã tầm trung và Người sói hóa hình vào đêm trăng tròn.',
       screenshots: [
         {
           src: './assets/screenshots/guardian-griffin.png',
           label: 'Griffin & Nhân mã',
-          caption: 'Bộ ba sinh vật huyền thoại gồm Griffin có cánh, trùm Nhân mã thiết giáp và đại bàng núi.'
+          caption: 'Griffin có cánh, Nhân mã thiết giáp và đại bàng núi.'
         },
         {
           src: './assets/screenshots/guardian-werewolf.png',
           label: 'Đêm Trăng tròn',
-          caption: 'Người sói thay đổi hình thái và chỉ số truy đuổi dựa theo chu kỳ pha mặt trăng trong thế giới.'
+          caption: 'Người sói biến hình và tăng sức mạnh theo đúng pha trăng tròn.'
         }
       ],
       modal: {
-        subtitle: 'Cân bằng thú cưỡi bay & Chu kỳ Trăng tròn (Minecraft 1.21.1)',
+        subtitle: 'Mod Minecraft 1.21.1',
         highlights: [
-          'Cân bằng di chuyển trên không của Griffin bằng thanh thể lực lướt/bổ nhào, ngăn tình trạng bay vô hạn làm mất hết giá trị đường bộ.',
-          'Gắn biến hình Người sói với chu kỳ pha mặt trăng thực tế, tạo các đêm có nguy cơ đột biến thay vì độ khó bằng phẳng mỗi ngày.',
-          'Trùm Nhân mã ép người chơi giữ cự ly an toàn giữa lao húc tầm gần và né đòn di chuyển nhanh.'
+          'Griffin dùng thanh thể lực lúc lướt và bổ nhào trên không để giữ cân bằng với đường bộ.',
+          'Người sói chỉ phát huy tối đa sức mạnh vào đúng đêm trăng tròn thay vì mọi đêm như nhau.',
+          'Boss Nhân mã có đòn húc tầm trung, ép giữ khoảng cách khi giao chiến.'
         ],
         details: [
-          'Thiết kế nhịp phần thưởng rủi ro cao (High Risk – High Reward): vượt ải trùm mở khóa phương tiện cơ động cao mà vẫn giữ giới hạn năng lượng.'
+          'Giữ lại giá trị đi lại bình thường dù người chơi đã bắt được thú bay.'
         ]
       }
     },
@@ -329,28 +308,28 @@ window.PORTFOLIO_DATA = {
       gif: './assets/gifs/bloodmoon-demo.gif',
       repoUrl: 'https://github.com/hdang68/BloodMoon',
       summary:
-        'Biến đêm ngẫu nhiên thành thảm họa thực sự: bầu trời nhuộm đỏ, vô hiệu hóa giường ngủ và thả bầy Ghoul cùng Zombie tinh anh biết phá block công trình để đột nhập nhà gỗ.',
+        'Thỉnh thoảng biến ban đêm thành Trăng máu: bầu trời nhuộm đỏ, tắt nút ngủ trên giường và thả bầy Ghoul, Zombie biết phá cửa gỗ tường đất vào nhà.',
       screenshots: [
         {
           src: './assets/screenshots/bloodmoon-horde.png',
           label: 'Đêm Trăng Máu',
-          caption: 'Bầu trời đỏ rực đặc trưng cùng đám quái tinh anh biến dạng có khả năng tập kích căn cứ trú ẩn.'
+          caption: 'Bầu trời đỏ rực cùng bầy Ghoul và quái tinh anh tập kích ban đêm.'
         },
         {
           src: './assets/screenshots/bloodmoon-handbook.png',
           label: 'Sổ tay Quái vật',
-          caption: 'Sổ tay dựng mô hình 3D trực tiếp từng loại quái vật kèm mô tả điểm yếu để người chơi lên kế hoạch gia cố tường thành.'
+          caption: 'Sổ tay quay được mô hình 3D trực tiếp từng quái kèm thông tin điểm yếu.'
         }
       ],
       modal: {
-        subtitle: 'Sự kiện thảm họa & Chống ngủ trốn đêm (Minecraft 1.21.1)',
+        subtitle: 'Mod Minecraft 1.21.1',
         highlights: [
-          'Chặn tua nhanh đêm bằng giường ngủ trong thời gian Trăng Máu, buộc người chơi thực sự đối mặt với đợt công kích thay vì nhấn nút bỏ qua.',
-          'AI phá block công trình chọn lọc khiến tường đất hay cửa gỗ mỏng trở nên vô dụng, ép nâng cấp vật liệu phòng thủ (đá, rào chắn, bẫy).',
-          'Sổ tay Quái vật dựng mô hình 3D thời gian thực giúp người chơi nghiên cứu đòn đánh trước khi chạm trán ngoài thực địa.'
+          'Chặn tua nhanh đêm bằng giường ngủ trong thời gian Trăng máu.',
+          'Quái tinh anh biết phá các khối yếu như gỗ, đất để ép người chơi nâng cấp tường đá hoặc bẫy phòng thủ.',
+          'Sổ tay quái vật hiển thị thẳng mô hình 3D để xem trước thông số.'
         ],
         details: [
-          'Khắc phục điểm yếu lớn nhất của ban đêm trong Minecraft gốc là "cắm 4 bức tường gỗ hoặc đặt giường là an toàn tuyệt đối".'
+          'Giải quyết chuyện chỉ cần 4 bức tường gỗ hoặc đặt cái giường là qua đêm an toàn ở Minecraft thường.'
         ]
       }
     }
