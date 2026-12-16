@@ -944,10 +944,19 @@ a {
     gap: 8px;
   }
 
+  .brand {
+    flex-shrink: 0;
+    gap: 8px;
+  }
+
   .brand-mark {
     width: 32px;
     height: 32px;
     font-size: 0.8rem;
+  }
+
+  .brand-name {
+    font-size: 0.86rem;
   }
 
   .brand-sub {
@@ -967,11 +976,12 @@ a {
   }
 
   .nav-links a {
-    padding: 5px 6px;
-    font-size: 0.76rem;
+    padding: 5px 5px;
+    font-size: 0.74rem;
   }
 
   .nav-links a.nav-gh {
+    padding: 4px 7px;
     margin-left: 2px;
   }
 
