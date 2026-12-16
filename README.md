@@ -1,8 +1,9 @@
-# Game Systems & Design Portfolio — Hai Dang (Brynden)
+# Game Design & Gameplay Systems Portfolio
 
-Portfolio thiết kế cơ chế game, luật multiplayer và tư duy giải quyết bài toán logic qua 7 dự án:
+Trang portfolio tổng hợp các dự án thiết kế hệ thống game và mod cơ chế của **Hải Đăng (`@hdang68`)**:
 
-- **Catan Online** (`Node.js`, `Socket.IO`, `SVG`) — Engine luật server-authoritative cho Catan Classic, Seafarers (4 kịch bản) và Cờ Tỷ Phú (`67 / 67` test pass)
-- **SurvivalExtend** (`Minecraft 1.21.1 / Fabric`) — Vòng lặp sinh tồn liên hoàn 4 mùa, thân nhiệt 3×3 chunk, chất lượng nguồn nước và chuyển hóa 6 nhóm dinh dưỡng
-- **VillagerVjp** (`Minecraft 1.21.1 / Fabric`) — Thang uy tín bất đối xứng `-100..+100`, đối thoại 3 tầng JSON, nghề Knight và cân bằng pha thuốc cộng hưởng
-- **Hệ thống chuyên biệt:** **Birdy**, **Ready4War**, **GuardianOfTheWorld** và **BloodMoon**
+- **Catan Online**: Web game board nhiều người chơi (Node.js, Socket.IO, SVG), tách hoàn toàn lớp luật máy chủ (`Classic`, `Seafarers`, `Monopoly`) kèm 67 ca kiểm thử `node:test`.
+- **SurvivalExtend & VillagerVjp**: Hai mod Minecraft 1.21.1 tập trung vào cân bằng đánh đổi sinh tồn đa biến và kinh tế uy tín NPC (`-100..+100`, trần chiết khấu `+50`).
+- **4 Mod mở rộng khác**: `Birdy`, `Ready4War`, `GuardianOfTheWorld`, `BloodMoon`.
+
+Mọi bản xem trước trực quan đều sử dụng ảnh GIF thực tế từ dự án và bộ ảnh chụp trong game.

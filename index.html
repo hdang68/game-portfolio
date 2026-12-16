@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hai Dang (Brynden) — Game Design &amp; Gameplay Systems Portfolio</title>
+  <title>Hải Đăng (Brynden) — Thiết kế Hệ thống Game</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23181f2c' stroke='%23e08a24' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f29d38' font-family='monospace' font-weight='700' font-size='15'%3EHD%3C/text%3E%3C/svg%3E"
+  />
   <meta
     name="description"
-    content="Portfolio của Hai Dang (Brynden): Thiết kế hệ thống game, luật multiplayer và cân bằng gameplay qua Catan Online, SurvivalExtend, VillagerVjp và các mod Minecraft 1.21.1."
+    content="Portfolio thiết kế hệ thống gameplay, luật board game thời gian thực và mod cơ chế Minecraft 1.21.1 của Hải Đăng."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,169 +25,158 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand">
-        <div class="brand-mark">HD</div>
-        <div>
-          <div class="brand-name">Hai Dang <span style="color: var(--amber);">· Brynden</span></div>
-          <div class="brand-sub">Game Systems Designer &amp; Gameplay Developer</div>
-        </div>
+        <span class="brand-mark" aria-hidden="true">HD</span>
+        <span class="brand-text">
+          <span class="brand-name">Hải Đăng</span>
+          <span class="brand-sub">Thiết kế Hệ thống Game</span>
+        </span>
       </a>
-      <nav class="nav-links" aria-label="Điều hướng">
-        <a href="#catan">Catan Online</a>
-        <a href="#featured-mods">Survival &amp; NPC</a>
-        <a href="#other-mods">Hệ thống khác</a>
-        <a href="https://github.com/hdang68" target="_blank" rel="noopener noreferrer" class="nav-gh">GitHub</a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#catan"><span class="nav-full">Catan Online</span><span class="nav-short">Catan</span></a>
+        <a href="#featured-mods"><span class="nav-full">Sinh tồn &amp; NPC</span><span class="nav-short">Mod chính</span></a>
+        <a href="#other-mods"><span class="nav-full">Các mod khác</span><span class="nav-short">Khác</span></a>
+        <a href="https://github.com/hdang68" target="_blank" rel="noopener noreferrer" class="nav-gh">GitHub ↗</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero -->
     <section class="hero">
-      <div class="container">
-        <div class="section-kicker" style="margin-bottom: 0.65rem;">Game Design • Multiplayer &amp; Gameplay Systems</div>
-        <h1>Thiết kế <span class="accent">luật chơi</span> và <span class="accent">cơ chế hệ thống</span></h1>
+      <div class="container hero-inner">
+        <h1>Thiết kế luật chơi, vòng lặp sinh tồn và hệ thống tương tác game.</h1>
         <p class="hero-lead">
-          Xây dựng board game nhiều người chơi thời gian thực và các hệ thống sinh tồn, AI, kinh tế trong Minecraft 1.21.1.
+          Tập trung giải quyết bài toán gameplay từ góc độ cấu trúc luật và phản hồi người chơi:
+          chuyển thể board game nhiều biến thể lên web thời gian thực, cân bằng đánh đổi sinh tồn đa biến
+          và thiết kế kinh tế NPC chống lạm dụng.
         </p>
-
         <div class="hero-actions">
-          <a href="#catan" class="btn btn-primary">Xem Catan Online</a>
-          <a href="#featured-mods" class="btn btn-secondary">SurvivalExtend &amp; VillagerVjp</a>
-          <a href="https://github.com/hdang68" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub @hdang68</a>
+          <a href="#catan" class="btn btn-primary">Xem Case Study nổi bật</a>
+          <a href="https://github.com/hdang68" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub @hdang68 ↗</a>
         </div>
-
-        <div id="statsGrid" class="stats-grid"></div>
       </div>
     </section>
 
-    <!-- Multiplayer Strategy Game: Catan Online -->
     <section id="catan" class="section">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-kicker">Board Game Multiplayer • Authoritative Rules Engine</div>
-            <h2>Catan Online (Classic • Seafarers • Cờ Tỷ Phú)</h2>
-          </div>
-          <a href="https://github.com/hdang68/CantanByHdang" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-            Repo GitHub ↗
-          </a>
+        <div class="section-head">
+          <span class="section-label">Dự án trọng tâm · Web thời gian thực</span>
+          <h2>Catan Online — Chuyển thể 3 bộ luật board game</h2>
+          <p class="section-desc">
+            Tách hoàn toàn bộ máy luật khỏi lớp giao diện SVG để máy chủ kiểm soát tính hợp lệ từng nước đi,
+            ẩn thông tin bài đối thủ và chia chung lõi kết nối phòng cho cả Classic, Seafarers lẫn Monopoly.
+          </p>
         </div>
 
         <article class="flagship-card">
-          <div>
-            <div class="badge-row">
-              <span class="pill emerald">67 / 67 Rule Tests Pass</span>
-              <span class="pill amber">Server-Authoritative</span>
-              <span class="pill sky">Classic • Seafarers • Monopoly</span>
-              <span class="pill">Zero-Leak PlayerView</span>
+          <div class="flagship-head">
+            <div class="flagship-title-group">
+              <div class="pill-row">
+                <span class="pill">Board Game</span>
+                <span class="pill">Nhiều người chơi</span>
+                <span class="pill">Luật máy chủ</span>
+              </div>
+              <h3>Từ luật bàn giấy đến đồng bộ thời gian thực</h3>
+            </div>
+            <a
+              href="https://github.com/hdang68/CantanByHdang"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-sm"
+            >
+              Mã nguồn ↗
+            </a>
+          </div>
+
+          <div class="catan-layout">
+            <div class="media-panel">
+              <div class="preview-frame preview-clickable" id="catanStageTrigger" role="button" tabindex="0" aria-label="Phóng to ảnh Catan Online">
+                <img
+                  id="catanMainImg"
+                  src="./assets/gifs/catan-demo.gif"
+                  alt="GIF gameplay Catan Online trên giao diện bàn cờ SVG"
+                  loading="eager"
+                />
+                <span class="media-badge" id="catanMediaBadge">GIF Thực tế</span>
+                <span class="zoom-hint">Nhấn để phóng to ↗</span>
+              </div>
+              <p class="media-caption" id="catanCaption"></p>
+              <div class="thumb-strip" id="catanThumbs" aria-label="Chuyển xem GIF và ảnh chụp Catan Online"></div>
             </div>
 
-            <p class="flagship-summary">
-              Chuyển thể 3 bộ luật board game cổ điển sang môi trường web thời gian thực. Toàn bộ luật xây dựng, ngân hàng hữu hạn và pha đấu giá
-              chạy tập trung trên engine server thuần (<code>src/game/*</code>, <code>src/monopoly/*</code>); mỗi client chỉ dựng SVG từ phần trạng thái được phép nhìn qua <code>getPlayerView()</code>.
-            </p>
-
-            <div class="mode-tabs" role="tablist" aria-label="Chế độ chơi Catan Online">
-              <button type="button" class="mode-tab active" data-mode="classic">Catan Classic</button>
-              <button type="button" class="mode-tab" data-mode="seafarers">Seafarers (4 kịch bản)</button>
-              <button type="button" class="mode-tab" data-mode="monopoly">Cờ Tỷ Phú (40 ô)</button>
-            </div>
-
-            <div id="catanModeDetail" class="mode-detail-box"></div>
-
-            <div class="action-row">
-              <button type="button" id="btnOpenCatanModal" class="btn btn-primary btn-sm">Chi tiết thiết kế &amp; Luật</button>
-              <button type="button" class="btn btn-secondary btn-sm" data-copy="npm install && npm test && npm start">Copy lệnh chạy</button>
+            <div class="design-panel">
+              <div class="tab-bar" role="tablist" aria-label="Ba chế độ chơi Catan Online">
+                <button class="tab-btn active" type="button" data-mode="classic" role="tab" aria-selected="true">
+                  Cổ điển Classic
+                </button>
+                <button class="tab-btn" type="button" data-mode="seafarers" role="tab" aria-selected="false">
+                  Hải trình Seafarers
+                </button>
+                <button class="tab-btn" type="button" data-mode="monopoly" role="tab" aria-selected="false">
+                  Tỷ phú Monopoly
+                </button>
+              </div>
+              <div id="catanModeDetail" class="mode-detail"></div>
             </div>
           </div>
 
-          <div class="flagship-visual">
-            <div class="preview-frame">
-              <img id="catanMainImg" src="./assets/screenshots/catan-board.png" alt="Bàn cờ Catan SVG" />
-              <div id="catanMainCap" class="preview-caption"></div>
-            </div>
-
-            <div id="catanThumbs" class="thumb-row"></div>
-
-            <div class="terrain-mini-strip" title="7 ô địa hình SVG tự vẽ">
-              <img src="./assets/terrains/forest.svg" alt="Rừng" />
-              <img src="./assets/terrains/hills.svg" alt="Đồi" />
-              <img src="./assets/terrains/pasture.svg" alt="Đồng cỏ" />
-              <img src="./assets/terrains/fields.svg" alt="Lúa mì" />
-              <img src="./assets/terrains/mountains.svg" alt="Núi" />
-              <img src="./assets/terrains/gold_field.svg" alt="Sông Vàng" />
-              <img src="./assets/terrains/desert.svg" alt="Sa mạc" />
-              <span>7 Terrain SVG</span>
-            </div>
-          </div>
-
-          <div id="catanArchGrid" class="catan-arch-grid"></div>
+          <div class="catan-arch-strip" id="catanArchGrid"></div>
         </article>
       </div>
     </section>
 
-    <!-- Core Sandbox Systems: SurvivalExtend & VillagerVjp -->
-    <section id="featured-mods" class="section">
+    <section id="featured-mods" class="section section-alt">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-kicker emerald">Systems &amp; AI Design • Minecraft 1.21.1</div>
-            <h2>SurvivalExtend &amp; VillagerVjp</h2>
-          </div>
-          <p class="section-desc">Thiết kế vòng lặp sinh tồn đa biến theo môi trường và tái cấu trúc kinh tế, uy tín, thoại ngữ cảnh cho NPC.</p>
+        <div class="section-head">
+          <span class="section-label">Hệ thống Minecraft 1.21.1</span>
+          <h2>Sinh tồn đa biến &amp; Kinh tế dân làng</h2>
+          <p class="section-desc">
+            Hai hệ thống đi sâu vào cân bằng đánh đổi trong quá trình chơi: giữ nhịp sinh tồn dài hạn thay vì thừa mứa tài nguyên,
+            và chặn vòng lặp ép giá giao dịch với NPC. Chi tiết kỹ thuật được gom gọn trong hộp phân tích.
+          </p>
         </div>
-
         <div id="featuredModsGrid" class="featured-grid"></div>
       </div>
     </section>
 
-    <!-- Specialized Gameplay Systems -->
     <section id="other-mods" class="section">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-kicker sky">Specialized Systems • AI, Physics &amp; World Events</div>
-            <h2>Các hệ thống Gameplay khác</h2>
-          </div>
-          <p class="section-desc">Các mô-đun độc lập xử lý AI đa phần thân, vật lý xe kéo theo địa hình, chuyển tọa độ tàu động và sự kiện toàn thế giới.</p>
+        <div class="section-head">
+          <span class="section-label">Các hệ thống mở rộng khác</span>
+          <h2>AI sinh thái, phương tiện vật lý &amp; thử thách ban đêm</h2>
+          <p class="section-desc">
+            Bốn mod tập trung vào từng cơ chế cụ thể: hành vi săn mồi đa phần thân, xe kéo đồng bộ vật lý, thú cưỡi không chiến và sự kiện trăng máu phá vỡ công trình trú ẩn.
+          </p>
         </div>
-
-        <div id="otherModsGrid" class="other-grid"></div>
+        <div id="otherModsGrid" class="showcase-grid"></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><strong>Hai Dang</strong> (<span style="color: var(--amber);">Brynden</span>)</div>
-      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-        <a href="https://github.com/hdang68" target="_blank" rel="noopener noreferrer">GitHub: hdang68</a>
-        <span>•</span>
-        <span>2026</span>
+      <p>Hải Đăng (Brynden) — Lưu trữ mã nguồn các dự án game &amp; mod Minecraft.</p>
+      <div class="footer-links">
+        <a href="https://github.com/hdang68" target="_blank" rel="noopener noreferrer">GitHub: @hdang68 ↗</a>
+        <a href="#top">Lên đầu trang ↑</a>
       </div>
     </div>
   </footer>
 
-  <!-- Case Study Modal -->
-  <div id="caseModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-dialog">
-      <div class="modal-top">
-        <div>
-          <div id="modalKicker" class="section-kicker"></div>
-          <h3 id="modalTitle" style="font-size: 1.32rem;"></h3>
-          <p id="modalSub" style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.2rem;"></p>
-        </div>
-        <button type="button" id="btnCloseModal" class="modal-close" aria-label="Đóng">✕</button>
-      </div>
-      <div id="modalBody"></div>
+  <div id="caseModal" class="modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Đóng hộp chi tiết">✕</button>
+      <div id="modalBody" class="modal-body"></div>
     </div>
   </div>
 
-  <!-- Lightbox -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn">
-    <img id="lightboxImg" src="" alt="" />
-    <p id="lightboxCaption"></p>
-    <button type="button" id="btnCloseLightbox" class="btn btn-secondary btn-sm">Đóng ảnh (ESC)</button>
+  <div id="lightbox" class="lightbox" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-close-lightbox="true"></div>
+    <figure class="lightbox-figure">
+      <button type="button" class="modal-close lightbox-close" id="lightboxCloseBtn" aria-label="Đóng xem ảnh">✕</button>
+      <img id="lightboxImg" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
   </div>
 
   <script src="./data.js"></script>
