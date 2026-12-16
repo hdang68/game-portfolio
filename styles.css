@@ -163,6 +163,13 @@ a {
   margin: 0;
 }
 
+.hero-role {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent-hover);
+}
+
 .hero h1 {
   margin: 0 0 18px;
   font-size: clamp(1.85rem, 3.8vw, 2.75rem);
@@ -316,6 +323,12 @@ a {
 
 .flagship-title-group {
   min-width: 0;
+}
+
+.flagship-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .flagship-title-group h3 {
@@ -728,7 +741,8 @@ a {
 
 .footer-links {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 10px 16px;
 }
 
 .footer-links a:hover {
@@ -849,6 +863,64 @@ a {
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 10px;
+}
+
+.modal-section {
+  margin-bottom: 18px;
+}
+
+.modal-section h3 {
+  margin: 0 0 10px;
+  font-size: 0.94rem;
+  color: var(--accent-hover);
+}
+
+.design-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.design-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  min-width: 480px;
+}
+
+.design-table th,
+.design-table td {
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.design-table thead th {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.design-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.design-table td {
+  color: var(--text-muted);
+}
+
+.design-table td.col-key {
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.modal-test-block {
+  margin-bottom: 20px;
 }
 
 .modal-gallery-head h3 {

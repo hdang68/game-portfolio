@@ -148,7 +148,7 @@
 
             <div class="card-actions">
               <button type="button" class="btn btn-primary btn-sm" data-open-modal="featured" data-id="${mod.id}">
-                Xem chi tiết
+                Bài toán &amp; Bảng số liệu
               </button>
               <a href="${mod.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
                 Mã nguồn ↗
@@ -218,7 +218,7 @@
               <p class="showcase-summary">${mod.summary}</p>
               <div class="card-actions">
                 <button type="button" class="btn btn-secondary btn-sm" data-open-modal="other" data-id="${mod.id}">
-                  Xem thêm ảnh
+                  Bài toán &amp; Ảnh chụp
                 </button>
                 <a href="${mod.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
                   Mã nguồn ↗
@@ -232,11 +232,25 @@
   }
 
   function openModal(group, id) {
-    const list = group === 'featured' ? data.featuredMods : data.otherMods;
-    const item = list.find((m) => m.id === id);
+    let item;
+    if (group === 'catan') {
+      item = {
+        name: data.catan.name,
+        icon: data.catan.icon,
+        repoUrl: data.catan.repoUrl,
+        screenshots: data.catan.modal.screenshots,
+        modal: data.catan.modal
+      };
+    } else {
+      const list = group === 'featured' ? data.featuredMods : data.otherMods;
+      item = list.find((m) => m.id === id);
+    }
     if (!item) return;
 
+    const m = item.modal;
     const shots = item.screenshots || [];
+    const hasTable = Array.isArray(m.tableRows) && m.tableRows.length > 0;
+
     modalBody.innerHTML = `
       <div class="modal-head">
         <div class="mod-identity">
@@ -245,7 +259,7 @@
           </span>
           <div>
             <h2 id="modalTitle">${item.name}</h2>
-            <p class="modal-sub">${item.modal.subtitle}</p>
+            <p class="modal-sub">${m.subtitle}</p>
           </div>
         </div>
         <a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
@@ -255,17 +269,48 @@
 
       <div class="modal-columns">
         <div class="modal-block">
-          <h3>Cơ chế chính &amp; Mã nguồn</h3>
+          <h3>1. Bài toán thiết kế</h3>
           <ul class="bullet-list">
-            ${item.modal.highlights.map((h) => `<li>${h}</li>`).join('')}
+            ${m.problem.map((p) => `<li>${p}</li>`).join('')}
           </ul>
         </div>
         <div class="modal-block">
-          <h3>Cách cân bằng</h3>
+          <h3>2. Giải pháp luật &amp; Đánh đổi</h3>
           <ul class="bullet-list">
-            ${item.modal.details.map((d) => `<li>${d}</li>`).join('')}
+            ${m.solution.map((s) => `<li>${s}</li>`).join('')}
           </ul>
         </div>
+      </div>
+
+      ${
+        hasTable
+          ? `
+            <div class="modal-section">
+              <h3>${m.tableTitle || 'Bảng số liệu cân bằng'}</h3>
+              <div class="design-table-wrap">
+                <table class="design-table">
+                  <thead>
+                    <tr>${m.tableHeaders.map((h) => `<th>${h}</th>`).join('')}</tr>
+                  </thead>
+                  <tbody>
+                    ${m.tableRows
+                      .map(
+                        (row) => `<tr>${row.map((cell, idx) => `<td${idx === 0 ? ' class="col-key"' : ''}>${cell}</td>`).join('')}</tr>`
+                      )
+                      .join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `
+          : ''
+      }
+
+      <div class="modal-block modal-test-block">
+        <h3>3. Kết quả kiểm thử</h3>
+        <ul class="bullet-list">
+          ${m.tests.map((t) => `<li>${t}</li>`).join('')}
+        </ul>
       </div>
 
       ${

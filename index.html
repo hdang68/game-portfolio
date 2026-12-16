@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hải Đăng — Game &amp; Mod Minecraft</title>
+  <title>Đặng Hải Đăng — Game / Systems Designer Portfolio</title>
   <link
     rel="icon"
     type="image/svg+xml"
@@ -11,7 +11,7 @@
   />
   <meta
     name="description"
-    content="Portfolio cá nhân của Hải Đăng: bản web Catan Online nhiều người chơi và 6 mod Minecraft 1.21.1."
+    content="Portfolio Game / Systems Designer của Đặng Hải Đăng: Catan Online nhiều người chơi và các hệ thống gameplay Minecraft 1.21.1."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,7 +28,7 @@
         <span class="brand-mark" aria-hidden="true">HD</span>
         <span class="brand-text">
           <span class="brand-name">Hải Đăng</span>
-          <span class="brand-sub">Làm Game &amp; Mod Minecraft</span>
+          <span class="brand-sub">Game / Systems Designer</span>
         </span>
       </a>
       <nav class="nav-links" aria-label="Điều hướng chính">
@@ -43,13 +43,16 @@
   <main id="top">
     <section class="hero">
       <div class="container hero-inner">
-        <h1>Web Board Game &amp; Mod Gameplay Minecraft</h1>
+        <p class="hero-role">Đặng Hải Đăng · Game / Systems Designer</p>
+        <h1>Thiết kế luật chơi, cân bằng số liệu &amp; vòng lặp tương tác game.</h1>
         <p class="hero-lead">
-          Mình tự viết bản Catan chạy trên trình duyệt cho nhiều người vào chung phòng, kèm 6 mod Minecraft 1.21.1 chỉnh lại luật sinh tồn, dân làng, xe kéo và quái vật.
+          Tự thiết kế và dựng bản mẫu chạy được từ luật board game nhiều người chơi trên web đến hệ thống sinh tồn,
+          kinh tế dân làng và quái vật trong Minecraft 1.21.1.
         </p>
         <div class="hero-actions">
-          <a href="#catan" class="btn btn-primary">Xem dự án</a>
-          <a href="https://github.com/hdang68" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub @hdang68 ↗</a>
+          <a href="#catan" class="btn btn-primary">Xem dự án chính</a>
+          <a href="mailto:hdang682005@gmail.com" class="btn btn-secondary">Email: hdang682005@gmail.com</a>
+          <a href="https://github.com/hdang68" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub @hdang68 ↗</a>
         </div>
       </div>
     </section>
@@ -57,11 +60,11 @@
     <section id="catan" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-label">Web Game · Nhiều người chơi</span>
-          <h2>Catan Online — 3 chế độ chơi chung hệ thống phòng</h2>
+          <span class="section-label">Dự án chính 01 · Board Game nhiều người chơi</span>
+          <h2>Catan Online — 3 bộ luật chung một hệ thống phòng</h2>
           <p class="section-desc">
-            Viết bằng Node.js, Socket.IO và bàn cờ SVG. Mọi nước đi kiểm tra trên máy chủ để chống soi bài người khác;
-            hỗ trợ cả Classic, Seafarers và Monopoly.
+            Chuyển thể Classic, Seafarers và Monopoly lên trình duyệt với luật kiểm tra phía máy chủ để chặn gian lận
+            và chống soi bài đối thủ.
           </p>
         </div>
 
@@ -69,20 +72,25 @@
           <div class="flagship-head">
             <div class="flagship-title-group">
               <div class="pill-row">
-                <span class="pill">Board Game</span>
+                <span class="pill">Thiết kế luật</span>
                 <span class="pill">Nhiều người chơi</span>
-                <span class="pill">Node.js &amp; SVG</span>
+                <span class="pill">67 kiểm thử đạt</span>
               </div>
-              <h3>Ba bộ luật tách riêng, dùng chung mã phòng 5 ký tự</h3>
+              <h3>Từ bài toán luật chơi bàn giấy sang đồng bộ thời gian thực</h3>
             </div>
-            <a
-              href="https://github.com/hdang68/CantanByHdang"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-secondary btn-sm"
-            >
-              Mã nguồn ↗
-            </a>
+            <div class="flagship-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-modal="catan" data-id="catan">
+                Bảng số liệu &amp; 67 test
+              </button>
+              <a
+                href="https://github.com/hdang68/CantanByHdang"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm"
+              >
+                Mã nguồn ↗
+              </a>
+            </div>
           </div>
 
           <div class="catan-layout">
@@ -125,10 +133,11 @@
     <section id="featured-mods" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="section-label">Mod Minecraft 1.21.1</span>
-          <h2>Sinh tồn &amp; Dân làng</h2>
+          <span class="section-label">Dự án chính 02 &amp; 03 · Cân bằng hệ thống Minecraft 1.21.1</span>
+          <h2>SurvivalExtend &amp; VillagerVjp</h2>
           <p class="section-desc">
-            Hai mod tự làm kỹ hơn về vòng lặp sinh tồn ngoài tự nhiên và cách dân làng giao dịch, nói chuyện, bảo vệ làng.
+            Hai dự án chỉnh lại vòng lặp sinh tồn ngoài tự nhiên và kinh tế dân làng bằng công thức số liệu cụ thể,
+            bấm xem chi tiết để đọc bảng cân bằng và kết quả kiểm thử.
           </p>
         </div>
         <div id="featuredModsGrid" class="featured-grid"></div>
@@ -138,10 +147,10 @@
     <section id="other-mods" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-label">Các mod mở rộng khác</span>
+          <span class="section-label">Các hệ thống mở rộng khác</span>
           <h2>Sinh vật, xe chiến đấu &amp; Trăng máu</h2>
           <p class="section-desc">
-            Bốn mod gọn hơn làm riêng cho từng phần: quái vật đầm lầy, xe ngựa bắn pháo, thú cưỡi bay và đêm trăng máu.
+            Bốn mod làm riêng cho từng cơ chế cụ thể: cá sấu đầm lầy 2 phần thân, xe ngựa bắn pháo, thú cưỡi bay giới hạn thể lực và đêm trăng máu.
           </p>
         </div>
         <div id="otherModsGrid" class="showcase-grid"></div>
@@ -151,8 +160,9 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Hải Đăng (Brynden) — Mã nguồn các dự án tại github.com/hdang68.</p>
+      <p>Đặng Hải Đăng — Game / Systems Designer</p>
       <div class="footer-links">
+        <a href="mailto:hdang682005@gmail.com">Email: hdang682005@gmail.com</a>
         <a href="https://github.com/hdang68" target="_blank" rel="noopener noreferrer">GitHub @hdang68 ↗</a>
         <a href="#top">Lên đầu trang ↑</a>
       </div>
